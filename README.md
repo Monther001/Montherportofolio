@@ -7,9 +7,10 @@ Live (once Pages is on): https://monther001.github.io/Montherportofolio/
 ## Files
 
 ```
-index.html      page content
+index.html      page content, including the two network diagrams (inline SVG)
 style.css       all styles
-script.js       small enhancements (mobile menu, active nav, copy email); the page works without it
+script.js       enhancements: animated hero network, diagram zoom/pan/inspector,
+                smart-lock log replay, mobile menu, copy email. The page reads fine without it
 .nojekyll       tells GitHub Pages to serve the files as-is
 assets/
   photo.jpg                    portrait
@@ -24,6 +25,14 @@ assets/
 - **CV:** replace `assets/Monther_Abuhajir_CV.pdf` with your CV, keeping the exact file name, then commit and push.
 - **Photo:** replace `assets/photo.jpg` (square works best). If the file is missing, the site shows a marked placeholder.
 - **Different Pages address:** if the site ends up at a URL other than the one above, update the `canonical`, `og:url`, `og:image` and `twitter:image` URLs near the top of `index.html`.
+
+## Network diagrams
+
+The two diagrams in Projects were generated from the original Packet Tracer files
+(`Testing_monther.pkt` for the GBM design, `Schooldesign.pkt` for the school design):
+device positions, cables, zones and canvas notes are taken from the files. No passwords
+or secrets from the device configs are shown. If you change a design, ask for the
+diagram to be regenerated rather than editing the SVG by hand.
 
 ## Security notes
 

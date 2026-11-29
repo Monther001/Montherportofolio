@@ -9,7 +9,7 @@
   <script>document.documentElement.classList.add('js')</script>
 
   <title>Monther Abuhajir | Cybersecurity Graduate, Network Security &amp; IT Support</title>
-  <meta name="description" content="Monther Abuhajir is a cybersecurity graduate from the University of Bahrain with hands-on networking and IT support experience, based in A'ali, Bahrain. Open to entry-level roles in cybersecurity, network security and IT support.">
+  <meta name="description" content="Monther Abuhajir is a cybersecurity graduate from the University of Bahrain with hands-on network security and IT support experience, based in A'ali, Bahrain. See his enterprise network design, smart lock project and live websites.">
   <meta name="author" content="Monther Abuhajir">
   <meta name="theme-color" content="#0D1B2A">
   <meta name="color-scheme" content="dark">
@@ -36,11 +36,27 @@
   <meta name="twitter:image" content="https://monther001.github.io/Montherportofolio/assets/og-image.jpg">
 
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Device icons for the network diagrams -->
+  <svg class="pt-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="pt-router" viewBox="0 0 50 34"><path d="M2 12v10c0 4.4 10.3 8 23 8s23-3.6 23-8V12z" fill="#1b5486"/><ellipse cx="25" cy="12" rx="23" ry="8" fill="#3d8fd1"/><path d="M14 9.4l7.5 2.2M36 14.6l-7.5-2.2M36 9.4l-7.5 2.2M14 14.6l7.5-2.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20.5 9.6l1.6 2.1-2.5.6M29.5 14.4l-1.6-2.1 2.5-.6M29.4 9.4l-1.5 2.2 2.6.5M20.6 14.6l1.5-2.2-2.6-.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="pt-switch" viewBox="0 0 50 30"><path d="M2 10l10-8h36l-10 8z" fill="#4c9ad6"/><path d="M2 10h36v18H2z" fill="#2a79b8"/><path d="M38 10l10-8v18l-10 8z" fill="#1b5486"/><path d="M7 15h12m-3-2.6l3 2.6-3 2.6M33 22H21m3-2.6L21 22l3 2.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pt-l3switch" viewBox="0 0 52 38"><path d="M2 12l10-9h38l-10 9z" fill="#4c9ad6"/><path d="M2 12h38v24H2z" fill="#2a79b8"/><path d="M40 12l10-9v24l-10 9z" fill="#1b5486"/><path d="M7 19h13m-3-2.6l3 2.6-3 2.6M35 29H22m3-2.6L22 29l3 2.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 6.5l6 2.5m6 0l6-2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="pt-firewall" viewBox="0 0 50 34"><path d="M2 10l8-8h38l-8 8z" fill="#d4654a"/><path d="M2 10h38v22H2z" fill="#b4462f"/><path d="M40 10l8-8v22l-8 8z" fill="#852f1f"/><path d="M2 17.3h38M2 24.6h38M14 10v7.3M27 10v7.3M8 17.3v7.3M21 17.3v7.3M34 17.3v7.3M14 24.6V32M27 24.6V32" stroke="#f3d2c8" stroke-width="1.2"/></symbol>
+  <symbol id="pt-server" viewBox="0 0 30 42"><path d="M2 8l6-6h20l-6 6z" fill="#e6ebf0"/><path d="M2 8h20v32H2z" fill="#c9d1da"/><path d="M22 8l6-6v32l-6 6z" fill="#95a2b0"/><path d="M5 13h14M5 17h14M5 21h14" stroke="#5b6876" stroke-width="1.6"/><circle cx="7" cy="34" r="1.8" fill="#27c24c"/></symbol>
+  <symbol id="pt-pc" viewBox="0 0 38 34"><rect x="3" y="2" width="32" height="22" rx="2" fill="#d6dce3" stroke="#7d8996"/><rect x="6" y="5" width="26" height="16" fill="#2a79b8"/><path d="M16 24h6v4h-6z" fill="#7d8996"/><rect x="9" y="28" width="20" height="4" rx="1" fill="#b7c0ca" stroke="#7d8996"/></symbol>
+  <symbol id="pt-laptop" viewBox="0 0 40 28"><rect x="7" y="2" width="26" height="17" rx="1.5" fill="#d6dce3" stroke="#7d8996"/><rect x="9.5" y="4.5" width="21" height="12" fill="#2a79b8"/><path d="M3 20h34l-3 6H6z" fill="#b7c0ca" stroke="#7d8996"/></symbol>
+  <symbol id="pt-printer" viewBox="0 0 36 30"><rect x="10" y="2" width="16" height="9" fill="#fff" stroke="#7d8996"/><rect x="3" y="9" width="30" height="14" rx="2" fill="#c8d0d9" stroke="#7d8996"/><rect x="8" y="20" width="20" height="7" fill="#fff" stroke="#7d8996"/><circle cx="27.5" cy="13.5" r="1.6" fill="#27c24c"/></symbol>
+  <symbol id="pt-ap" viewBox="0 0 44 26"><path d="M14 7.5c4.6-4 11.4-4 16 0M17.5 10.5c2.6-2 6.4-2 9 0" fill="none" stroke="#2a79b8" stroke-width="2" stroke-linecap="round"/><path d="M4 16v3c0 3.9 8 7 18 7s18-3.1 18-7v-3z" fill="#c9d1da"/><ellipse cx="22" cy="16" rx="18" ry="6.5" fill="#f2f5f8" stroke="#7d8996"/><circle cx="22" cy="16" r="2.2" fill="#2a79b8"/></symbol>
+  <symbol id="pt-wlc" viewBox="0 0 50 30"><path d="M2 10l10-8h36l-10 8z" fill="#4c9ad6"/><path d="M2 10h36v18H2z" fill="#2a79b8"/><path d="M38 10l10-8v18l-10 8z" fill="#1b5486"/><path d="M12 18.5c4.4-4 11.6-4 16 0M15.5 21.8c2.5-2.2 6.5-2.2 9 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="20" cy="24.5" r="1.6" fill="#fff"/></symbol>
+  <symbol id="pt-cloud" viewBox="0 0 64 40"><path d="M15 36C7.8 36 3 31.6 3 26c0-5.2 4.2-9.4 9.6-9.8C14 9.2 20.4 4 28 4c6.6 0 12.2 3.9 14.6 9.6 1.3-.4 2.7-.6 4.1-.6C54.6 13 61 19 61 26.2 61 31.6 56.6 36 50.6 36z" fill="#eef2f6" stroke="#7d8996" stroke-width="1.5"/></symbol>
+</svg>
 
   <header class="site-header">
     <nav class="nav wrap" aria-label="Primary">
@@ -70,16 +86,16 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-name">
+      <canvas class="hero-net" aria-hidden="true"></canvas>
+
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="hero-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>A'ali, Bahrain</span><span class="slash" aria-hidden="true">/</span><span class="status-b">Open to entry-level roles</span>
-          </p>
+          <p class="prompt" aria-hidden="true"><span class="prompt-user">monther@aali</span><span class="prompt-dim">:</span><span class="prompt-path">~</span><span class="prompt-dim">$</span> whoami<span class="cursor"></span></p>
 
           <h1 class="hero-name" id="hero-name">
-            <span class="hero-first">Monther</span>
-            <span class="hero-last">Abuhajir</span>
+            <span class="visually-hidden">Monther Abuhajir</span>
+            <span class="hero-first" aria-hidden="true" data-scramble>Monther</span>
+            <span class="hero-last" aria-hidden="true" data-scramble>Abuhajir</span>
           </h1>
 
           <p class="hero-headline">
@@ -99,14 +115,23 @@
           </div>
         </div>
 
-        <figure class="hero-photo">
-          <div class="reticle">
-            <img src="assets/photo.jpg" width="720" height="720" alt="Portrait of Monther Abuhajir" fetchpriority="high" decoding="async">
-            <span class="scan" aria-hidden="true"></span>
-            <!-- Shown automatically if assets/photo.jpg is missing -->
-            <span class="photo-placeholder">PLACEHOLDER<br>add assets/photo.jpg</span>
-          </div>
-        </figure>
+        <div class="hero-side">
+          <figure class="hero-photo">
+            <div class="reticle">
+              <img src="assets/photo.jpg" width="720" height="720" alt="Portrait of Monther Abuhajir" fetchpriority="high" decoding="async">
+              <span class="scan" aria-hidden="true"></span>
+              <!-- Shown automatically if assets/photo.jpg is missing -->
+              <span class="photo-placeholder">PLACEHOLDER<br>add assets/photo.jpg</span>
+            </div>
+          </figure>
+
+          <dl class="hud">
+            <div><dt>Role</dt><dd>Cybersecurity graduate</dd></div>
+            <div><dt>Focus</dt><dd>Network security, IT support, AI</dd></div>
+            <div><dt>Base</dt><dd>A'ali, Bahrain</dd></div>
+            <div><dt>Status</dt><dd class="hud-ok">Open to entry-level roles</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -114,7 +139,7 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap section-grid">
         <header class="section-head">
-          <p class="vlan">VLAN 10</p>
+          <p class="vlan"><span class="vlan-id">VLAN 10</span><span class="vlan-path">~/about</span></p>
           <h2 id="about-title">About</h2>
         </header>
 
@@ -149,13 +174,13 @@
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="wrap section-grid">
         <header class="section-head">
-          <p class="vlan">VLAN 20</p>
+          <p class="vlan"><span class="vlan-id">VLAN 20</span><span class="vlan-path">~/skills</span></p>
           <h2 id="skills-title">Skills</h2>
         </header>
 
         <div class="section-body skills" data-reveal>
-          <div class="skill-row">
-            <h3>Networking</h3>
+          <div class="module">
+            <h3><span aria-hidden="true">&gt;</span> Networking</h3>
             <ul class="tags">
               <li>VLANs</li>
               <li>DHCP</li>
@@ -165,8 +190,8 @@
               <li>Cisco Packet Tracer</li>
             </ul>
           </div>
-          <div class="skill-row">
-            <h3>Security</h3>
+          <div class="module">
+            <h3><span aria-hidden="true">&gt;</span> Security</h3>
             <ul class="tags">
               <li>Network security and design</li>
               <li>Access control and authentication</li>
@@ -176,15 +201,15 @@
               <li>Cloud security (AWS)</li>
             </ul>
           </div>
-          <div class="skill-row">
-            <h3>IT support</h3>
+          <div class="module">
+            <h3><span aria-hidden="true">&gt;</span> IT support</h3>
             <ul class="tags">
               <li>Hardware setup and troubleshooting</li>
               <li>IT infrastructure and support</li>
             </ul>
           </div>
-          <div class="skill-row">
-            <h3>Development</h3>
+          <div class="module">
+            <h3><span aria-hidden="true">&gt;</span> Development</h3>
             <ul class="tags">
               <li>Python</li>
               <li>OpenCV</li>
@@ -195,8 +220,8 @@
               <li>AI tools and prompt engineering</li>
             </ul>
           </div>
-          <div class="skill-row">
-            <h3>Languages</h3>
+          <div class="module">
+            <h3><span aria-hidden="true">&gt;</span> Languages</h3>
             <ul class="tags">
               <li>Arabic (native)</li>
               <li>English (fluent)</li>
@@ -210,128 +235,1062 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap section-grid section-grid--wide">
         <header class="section-head">
-          <p class="vlan">VLAN 30</p>
+          <p class="vlan"><span class="vlan-id">VLAN 30</span><span class="vlan-path">~/projects</span></p>
           <h2 id="projects-title">Projects</h2>
         </header>
 
         <div class="section-body projects">
 
-          <article class="project project--feature" data-reveal>
-            <div class="project-text">
+          <!-- ---------- Enterprise network (GBM) ---------- -->
+          <article class="case" id="project-network" aria-labelledby="p-network">
+            <header class="case-head" data-reveal>
               <p class="project-meta">Network security <span aria-hidden="true">·</span> GBM internship project</p>
-              <h3>Enterprise Network Design &amp; Security</h3>
-              <p>Multi-VLAN network (VLANs 10–60) in Cisco Packet Tracer with a multilayer core switch, ASA firewall, WLC and SYSLOG/AAA server. Implemented AAA/RADIUS, DHCP Snooping, Dynamic ARP Inspection and ACLs.</p>
-              <ul class="stack">
-                <li>Cisco Packet Tracer</li>
-                <li>ASA firewall</li>
-                <li>AAA/RADIUS</li>
-                <li>DHCP Snooping</li>
-                <li>Dynamic ARP Inspection</li>
-                <li>ACLs</li>
-              </ul>
+              <h3 id="p-network">Enterprise Network Design &amp; Security</h3>
+              <p class="case-lead">Multi-VLAN network (VLANs 10–60) in Cisco Packet Tracer with a multilayer core switch, ASA firewall, WLC and SYSLOG/AAA server. Implemented AAA/RADIUS, DHCP Snooping, Dynamic ARP Inspection and ACLs.</p>
+            </header>
+
+            <div class="console" data-topology data-default="CORE-SW">
+              <div class="console-bar">
+                <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="console-title">Packet Tracer <span aria-hidden="true">·</span> logical view</span>
+                <span class="console-meta">24 devices <span aria-hidden="true">·</span> 20 links</span>
+                <div class="console-zoom" role="group" aria-label="Diagram zoom">
+                  <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                  <button type="button" data-zoom="fit">Fit</button>
+                  <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                </div>
+              </div>
+              <div class="pt-viewport" tabindex="0" role="region" aria-label="Enterprise network topology diagram. Scroll to pan.">
+                <svg class="pt-canvas" viewBox="320 160 1428 1005" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Network topology">
+<rect class="pt-bg" x="320" y="160" width="1428" height="1005"/>
+<g class="pt-links">
+<g class="pt-link-g" data-a="PC0" data-b="Switch2">
+<line class="pt-link" x1="1100.0" y1="889.0" x2="943.5" y2="961.0"><title>PC0 FastEthernet0 ↔ Switch2 FastEthernet0/3</title></line>
+<circle class="pt-light" cx="1074.6" cy="900.7" r="3.2"/>
+<circle class="pt-light" cx="968.9" cy="949.3" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC1" data-b="Switch2">
+<line class="pt-link" x1="1113.0" y1="1032.0" x2="943.5" y2="961.0"><title>PC1 FastEthernet0 ↔ Switch2 FastEthernet0/4</title></line>
+<circle class="pt-light" cx="1087.2" cy="1021.2" r="3.2"/>
+<circle class="pt-light" cx="969.3" cy="971.8" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="DNS" data-b="Switch1">
+<line class="pt-link" x1="1288.5" y1="606.0" x2="1142.5" y2="665.0"><title>DNS FastEthernet0 ↔ Switch1 FastEthernet0/2</title></line>
+<circle class="pt-light" cx="1262.5" cy="616.5" r="3.2"/>
+<circle class="pt-light" cx="1168.5" cy="654.5" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC3" data-b="Switch2">
+<line class="pt-link" x1="787.0" y1="1010.0" x2="943.5" y2="961.0"><title>PC3 FastEthernet0 ↔ Switch2 FastEthernet0/2</title></line>
+<circle class="pt-light" cx="813.7" cy="1001.6" r="3.2"/>
+<circle class="pt-light" cx="916.8" cy="969.4" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC2" data-b="Switch2">
+<line class="pt-link" x1="820.0" y1="858.0" x2="943.5" y2="961.0"><title>PC2 FastEthernet0 ↔ Switch2 FastEthernet0/1</title></line>
+<circle class="pt-light" cx="841.5" cy="875.9" r="3.2"/>
+<circle class="pt-light" cx="922.0" cy="943.1" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Printer0" data-b="Switch2">
+<line class="pt-link" x1="943.5" y1="1082.0" x2="943.5" y2="961.0"><title>Printer0 FastEthernet0 ↔ Switch2 FastEthernet0/5</title></line>
+<circle class="pt-light" cx="943.5" cy="1054.0" r="3.2"/>
+<circle class="pt-light" cx="943.5" cy="989.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="WLC" data-b="Switch0">
+<line class="pt-link" x1="729.5" y1="473.0" x2="722.5" y2="625.0"><title>WLC GigabitEthernet0 ↔ Switch0 FastEthernet0/2</title></line>
+<circle class="pt-light" cx="728.2" cy="501.0" r="3.2"/>
+<circle class="pt-light" cx="723.8" cy="597.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="LAP" data-b="Switch0">
+<line class="pt-link" x1="576.0" y1="540.0" x2="722.5" y2="625.0"><title>LAP GigabitEthernet0 ↔ Switch0 FastEthernet0/1</title></line>
+<circle class="pt-light" cx="600.2" cy="554.1" r="3.2"/>
+<circle class="pt-light" cx="698.3" cy="610.9" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="CORE-SW">
+<line class="pt-link" x1="943.5" y1="961.0" x2="959.5" y2="646.0"><title>Switch2 FastEthernet0/7 ↔ CORE-SW FastEthernet0/1</title></line>
+<circle class="pt-light" cx="944.9" cy="933.0" r="3.2"/>
+<circle class="pt-light" cx="958.1" cy="674.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch0" data-b="CORE-SW">
+<line class="pt-link" x1="722.5" y1="625.0" x2="959.5" y2="646.0"><title>Switch0 FastEthernet0/4 ↔ CORE-SW FastEthernet0/2</title></line>
+<circle class="pt-light" cx="750.4" cy="627.5" r="3.2"/>
+<circle class="pt-light" cx="931.6" cy="643.5" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch1" data-b="SYSLOG/AAA">
+<line class="pt-link" x1="1142.5" y1="665.0" x2="1294.5" y2="736.0"><title>Switch1 FastEthernet0/3 ↔ SYSLOG/AAA FastEthernet0</title></line>
+<circle class="pt-light" cx="1167.9" cy="676.8" r="3.2"/>
+<circle class="pt-light" cx="1269.1" cy="724.2" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch1" data-b="HTTP">
+<line class="pt-link" x1="1142.5" y1="665.0" x2="1197.5" y2="528.0"><title>Switch1 FastEthernet0/4 ↔ HTTP FastEthernet0</title></line>
+<circle class="pt-light" cx="1152.9" cy="639.0" r="3.2"/>
+<circle class="pt-light" cx="1187.1" cy="554.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="CORE-SW" data-b="Switch1">
+<line class="pt-link" x1="959.5" y1="646.0" x2="1142.5" y2="665.0"><title>CORE-SW FastEthernet0/4 ↔ Switch1 FastEthernet0/5</title></line>
+<circle class="pt-light" cx="987.4" cy="648.9" r="3.2"/>
+<circle class="pt-light" cx="1114.6" cy="662.1" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="CORE-SW" data-b="Router0">
+<line class="pt-link" x1="959.5" y1="646.0" x2="990.5" y2="336.0"><title>CORE-SW FastEthernet0/3 ↔ Router0 GigabitEthernet0/0</title></line>
+<circle class="pt-light" cx="962.3" cy="618.1" r="3.2"/>
+<circle class="pt-light" cx="987.7" cy="363.9" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="ASA" data-b="Router0">
+<line class="pt-link" x1="1291.0" y1="349.0" x2="990.5" y2="336.0"><title>ASA Ethernet0/0 ↔ Router0 GigabitEthernet0/1</title></line>
+<circle class="pt-light" cx="1263.0" cy="347.8" r="3.2"/>
+<circle class="pt-light" cx="1018.5" cy="337.2" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="ASA" data-b="Switch3">
+<line class="pt-link" x1="1291.0" y1="349.0" x2="1463.5" y2="567.0"><title>ASA Ethernet0/1 ↔ Switch3 FastEthernet0/1</title></line>
+<circle class="pt-light" cx="1308.4" cy="371.0" r="3.2"/>
+<circle class="pt-light" cx="1446.1" cy="545.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Server4" data-b="Switch3">
+<line class="pt-link" x1="1640.5" y1="719.0" x2="1463.5" y2="567.0"><title>Server4 FastEthernet0 ↔ Switch3 FastEthernet0/2</title></line>
+<circle class="pt-light" cx="1619.3" cy="700.8" r="3.2"/>
+<circle class="pt-light" cx="1484.7" cy="585.2" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Server3" data-b="Switch3">
+<line class="pt-link" x1="1677.5" y1="567.0" x2="1463.5" y2="567.0"><title>Server3 FastEthernet0 ↔ Switch3 FastEthernet0/3</title></line>
+<circle class="pt-light" cx="1649.5" cy="567.0" r="3.2"/>
+<circle class="pt-light" cx="1491.5" cy="567.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Router0" data-b="internet">
+<line class="pt-link" x1="990.5" y1="336.0" x2="807.0" y2="226.0"><title>Router0 GigabitEthernet0/2 ↔ internet Ethernet6</title></line>
+<circle class="pt-light" cx="966.5" cy="321.6" r="3.2"/>
+<circle class="pt-light" cx="831.0" cy="240.4" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Proxy" data-b="Switch1">
+<line class="pt-link" x1="1156.5" y1="787.0" x2="1142.5" y2="665.0"><title>Proxy FastEthernet0 ↔ Switch1 FastEthernet0/1</title></line>
+<circle class="pt-light" cx="1153.3" cy="759.2" r="3.2"/>
+<circle class="pt-light" cx="1145.7" cy="692.8" r="3.2"/>
+</g>
+</g>
+<text class="pt-note" x="982" y="1056"><tspan x="982" dy="0">Vlan 40</tspan></text>
+<text class="pt-note" x="366" y="433"><tspan x="366" dy="0">Vlan 50 wifi</tspan></text>
+<text class="pt-note" x="1515" y="515"><tspan x="1515" dy="0">DMZ subnet</tspan></text>
+<text class="pt-note" x="1107" y="954"><tspan x="1107" dy="0">Employees</tspan></text>
+<text class="pt-note" x="768" y="952"><tspan x="768" dy="0">Vlan 10</tspan></text>
+<text class="pt-note" x="1023" y="592"><tspan x="1023" dy="0">Vlan 30</tspan></text>
+<text class="pt-note" x="811" y="951"><tspan x="811" dy="0">Admin</tspan></text>
+<text class="pt-note" x="1109" y="972"><tspan x="1109" dy="0">Vlan 20</tspan></text>
+<text class="pt-note" x="1017" y="555"><tspan x="1017" dy="0">Servers</tspan></text>
+<text class="pt-note" x="994" y="1083"><tspan x="994" dy="0">Iot</tspan></text>
+<g class="pt-devices">
+<g class="pt-dev pt-dev--router is-infra" data-name="Router0" data-model="2911" data-kind="Router" data-info="Edge router|Gi0/0 10.0.0.1/30 to CORE-SW|Gi0/1 192.168.100.1/24 to ASA inside|Gi0/2 to internet|DHCP server: 6 pools (ADMIN, EMP, SERVERS, IOT, WIFI_CORP, WIFI_GUEST)|ACL 150: guest VLAN 60 blocked from ADMIN, EMP and SERVERS|ACL 160: IoT VLAN 40 blocked from ADMIN and EMP|Logs to syslog 192.168.30.3" tabindex="0" role="button" aria-label="Router0, Router">
+<title>Router0 (2911)</title>
+<rect class="pt-hit" x="959.5" y="313.0" width="62" height="64" rx="6"/>
+<use href="#pt-router" x="965.5" y="319.0" width="50" height="34"/>
+<text class="pt-label" x="990.5" y="368.0">Router0</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch1" data-model="2960-24TT" data-kind="Switch" data-info="Access switch: servers|VLAN 30: DNS, HTTP, syslog/AAA and proxy servers|Trunk to core carries VLANs 10 to 60" tabindex="0" role="button" aria-label="Switch1, Switch">
+<title>Switch1 (2960-24TT)</title>
+<rect class="pt-hit" x="1111.5" y="644.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="1117.5" y="650.0" width="50" height="30"/>
+<text class="pt-label" x="1142.5" y="695.0">Switch1</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch2" data-model="2960-24TT" data-kind="Switch" data-info="Access switch: wired users|VLAN 10 Admin, VLAN 20 Employees, VLAN 40 IoT|Port security with sticky MAC on Admin and Employee ports|Logs to syslog 192.168.30.3" tabindex="0" role="button" aria-label="Switch2, Switch">
+<title>Switch2 (2960-24TT)</title>
+<rect class="pt-hit" x="912.5" y="940.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="918.5" y="946.0" width="50" height="30"/>
+<text class="pt-label" x="943.5" y="991.0">Switch2</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC0" data-model="PC-PT" data-kind="PC" data-info="Endpoint|Access VLAN 20|DHCP client">
+<title>PC0 (PC-PT)</title>
+<rect class="pt-hit" x="1075.0" y="866.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1081.0" y="872.0" width="38" height="34"/>
+<text class="pt-label" x="1100.0" y="921.0">PC0</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC1" data-model="PC-PT" data-kind="PC" data-info="Endpoint|Access VLAN 20|DHCP client">
+<title>PC1 (PC-PT)</title>
+<rect class="pt-hit" x="1088.0" y="1009.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1094.0" y="1015.0" width="38" height="34"/>
+<text class="pt-label" x="1113.0" y="1064.0">PC1</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC2" data-model="PC-PT" data-kind="PC" data-info="Endpoint|Access VLAN 10|DHCP client">
+<title>PC2 (PC-PT)</title>
+<rect class="pt-hit" x="795.0" y="835.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="801.0" y="841.0" width="38" height="34"/>
+<text class="pt-label" x="820.0" y="890.0">PC2</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC3" data-model="PC-PT" data-kind="PC" data-info="Endpoint|Access VLAN 10|DHCP client">
+<title>PC3 (PC-PT)</title>
+<rect class="pt-hit" x="762.0" y="987.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="768.0" y="993.0" width="38" height="34"/>
+<text class="pt-label" x="787.0" y="1042.0">PC3</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="DNS" data-model="Server-PT" data-kind="Server" data-info="DNS server|IP 192.168.30.10/24, VLAN 30" tabindex="0" role="button" aria-label="DNS, Server">
+<title>DNS (Server-PT)</title>
+<rect class="pt-hit" x="1267.5" y="579.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="1273.5" y="585.0" width="30" height="42"/>
+<text class="pt-label" x="1288.5" y="642.0">DNS</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer0" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint|Access VLAN 40|DHCP client">
+<title>Printer0 (Printer-PT)</title>
+<rect class="pt-hit" x="919.5" y="1061.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="925.5" y="1067.0" width="36" height="30"/>
+<text class="pt-label" x="943.5" y="1112.0">Printer0</text>
+</g>
+<g class="pt-dev pt-dev--lightweightaccesspoint is-infra" data-name="LAP" data-model="3702i" data-kind="Access point" data-info="Lightweight access point|IP 192.168.50.2/24, VLAN 50" tabindex="0" role="button" aria-label="LAP, Access point">
+<title>LAP (3702i)</title>
+<rect class="pt-hit" x="548.0" y="521.0" width="56" height="56" rx="6"/>
+<use href="#pt-ap" x="554.0" y="527.0" width="44" height="26"/>
+<text class="pt-label" x="576.0" y="568.0">LAP</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch0" data-model="2960-24TT" data-kind="Switch" data-info="Access switch: wireless|WLC and access point on VLAN 50 (corporate Wi-Fi)|Trunk to core carries VLANs 10 to 60" tabindex="0" role="button" aria-label="Switch0, Switch">
+<title>Switch0 (2960-24TT)</title>
+<rect class="pt-hit" x="691.5" y="604.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="697.5" y="610.0" width="50" height="30"/>
+<text class="pt-label" x="722.5" y="655.0">Switch0</text>
+</g>
+<g class="pt-dev pt-dev--wirelesslancontroller is-infra" data-name="WLC" data-model="WLC-PT" data-kind="Wireless LAN controller" data-info="Wireless LAN controller|Manages the lightweight access point" tabindex="0" role="button" aria-label="WLC, Wireless LAN controller">
+<title>WLC (WLC-PT)</title>
+<rect class="pt-hit" x="698.5" y="452.0" width="62" height="60" rx="6"/>
+<use href="#pt-wlc" x="704.5" y="458.0" width="50" height="30"/>
+<text class="pt-label" x="729.5" y="503.0">WLC</text>
+</g>
+<g class="pt-dev pt-dev--multilayerswitch is-infra" data-name="CORE-SW" data-model="3560-24PS" data-kind="Multilayer switch" data-info="Layer 3 core switch|Inter-VLAN routing: gateways 192.168.10.1 to 192.168.60.1|DHCP relay to 10.0.0.1|802.1Q trunks to all access switches|AAA new-model, SSH v2 only on VTY lines|Uplink 10.0.0.2/30 to edge router" tabindex="0" role="button" aria-label="CORE-SW, Multilayer switch">
+<title>CORE-SW (3560-24PS)</title>
+<rect class="pt-hit" x="927.5" y="621.0" width="64" height="68" rx="6"/>
+<use href="#pt-l3switch" x="933.5" y="627.0" width="52" height="38"/>
+<text class="pt-label" x="959.5" y="680.0">CORE-SW</text>
+</g>
+<g class="pt-dev pt-dev--laptop" data-name="Laptop2" data-model="Laptop-PT" data-kind="Laptop" data-info="Wireless client|DHCP client">
+<title>Laptop2 (Laptop-PT)</title>
+<rect class="pt-hit" x="574.0" y="379.0" width="52" height="58" rx="6"/>
+<use href="#pt-laptop" x="580.0" y="385.0" width="40" height="28"/>
+<text class="pt-label" x="600.0" y="428.0">Laptop2</text>
+</g>
+<g class="pt-dev pt-dev--laptop" data-name="Laptop3" data-model="Laptop-PT" data-kind="Laptop" data-info="Wireless client|DHCP client">
+<title>Laptop3 (Laptop-PT)</title>
+<rect class="pt-hit" x="375.0" y="526.0" width="52" height="58" rx="6"/>
+<use href="#pt-laptop" x="381.0" y="532.0" width="40" height="28"/>
+<text class="pt-label" x="401.0" y="575.0">Laptop3</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="HTTP" data-model="Server-PT" data-kind="Server" data-info="Web server|IP 192.168.30.2/24, VLAN 30" tabindex="0" role="button" aria-label="HTTP, Server">
+<title>HTTP (Server-PT)</title>
+<rect class="pt-hit" x="1176.5" y="501.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="1182.5" y="507.0" width="30" height="42"/>
+<text class="pt-label" x="1197.5" y="564.0">HTTP</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="SYSLOG/AAA" data-model="Server-PT" data-kind="Server" data-info="Syslog and AAA server|IP 192.168.30.3/24, VLAN 30|Collects logs from every switch and router" tabindex="0" role="button" aria-label="SYSLOG/AAA, Server">
+<title>SYSLOG/AAA (Server-PT)</title>
+<rect class="pt-hit" x="1273.5" y="709.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="1279.5" y="715.0" width="30" height="42"/>
+<text class="pt-label" x="1294.5" y="772.0">SYSLOG/AAA</text>
+</g>
+<g class="pt-dev pt-dev--laptop" data-name="Laptop0" data-model="Laptop-PT" data-kind="Laptop" data-info="Wireless client|DHCP client">
+<title>Laptop0 (Laptop-PT)</title>
+<rect class="pt-hit" x="469.0" y="454.0" width="52" height="58" rx="6"/>
+<use href="#pt-laptop" x="475.0" y="460.0" width="40" height="28"/>
+<text class="pt-label" x="495.0" y="503.0">Laptop0</text>
+</g>
+<g class="pt-dev pt-dev--asa is-infra" data-name="ASA" data-model="5505" data-kind="Firewall" data-info="Firewall|inside 192.168.100.2/24, security level 100|dmz 192.168.200.1/24 (VLAN 200), security level 50|ACLs INSIDE_TO_DMZ and DMZ_RESTRICT|Route to 192.168.0.0/16 via inside" tabindex="0" role="button" aria-label="ASA, Firewall">
+<title>ASA (5505)</title>
+<rect class="pt-hit" x="1260.0" y="326.0" width="62" height="64" rx="6"/>
+<use href="#pt-firewall" x="1266.0" y="332.0" width="50" height="34"/>
+<text class="pt-label" x="1291.0" y="381.0">ASA</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch3" data-model="2960-24TT" data-kind="Switch" data-info="DMZ switch|VLAN 200: DMZ servers 192.168.200.10 and .11" tabindex="0" role="button" aria-label="Switch3, Switch">
+<title>Switch3 (2960-24TT)</title>
+<rect class="pt-hit" x="1432.5" y="546.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="1438.5" y="552.0" width="50" height="30"/>
+<text class="pt-label" x="1463.5" y="597.0">Switch3</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="Server3" data-model="Server-PT" data-kind="Server" data-info="DMZ server|IP 192.168.200.10/24, VLAN 200" tabindex="0" role="button" aria-label="Server3, Server">
+<title>Server3 (Server-PT)</title>
+<rect class="pt-hit" x="1656.5" y="540.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="1662.5" y="546.0" width="30" height="42"/>
+<text class="pt-label" x="1677.5" y="603.0">Server3</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="Server4" data-model="Server-PT" data-kind="Server" data-info="DMZ server|IP 192.168.200.11/24, VLAN 200" tabindex="0" role="button" aria-label="Server4, Server">
+<title>Server4 (Server-PT)</title>
+<rect class="pt-hit" x="1619.5" y="692.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="1625.5" y="698.0" width="30" height="42"/>
+<text class="pt-label" x="1640.5" y="755.0">Server4</text>
+</g>
+<g class="pt-dev pt-dev--cloud is-infra" data-name="internet" data-model="Cloud-PT" data-kind="Cloud" data-info="Internet" tabindex="0" role="button" aria-label="internet, Cloud">
+<title>internet (Cloud-PT)</title>
+<rect class="pt-hit" x="769.0" y="200.0" width="76" height="70" rx="6"/>
+<use href="#pt-cloud" x="775.0" y="206.0" width="64" height="40"/>
+<text class="pt-label" x="807.0" y="261.0">internet</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="Proxy" data-model="Server-PT" data-kind="Server" data-info="Proxy server|IP 192.168.30.20/24, VLAN 30" tabindex="0" role="button" aria-label="Proxy, Server">
+<title>Proxy (Server-PT)</title>
+<rect class="pt-hit" x="1135.5" y="760.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="1141.5" y="766.0" width="30" height="42"/>
+<text class="pt-label" x="1156.5" y="823.0">Proxy</text>
+</g>
+</g></svg>
+              </div>
+              <div class="inspector" aria-live="polite">
+                <p class="insp-label">Device inspector <span class="insp-hint">Click or tab to a device</span></p>
+                <div class="insp-content">
+                  <p class="insp-kind">Multilayer switch <span aria-hidden="true">·</span> 3560-24PS</p>
+                  <p class="insp-name">CORE-SW</p>
+                  <ul class="insp-list">
+                    <li>Layer 3 core switch</li>
+                    <li>Inter-VLAN routing: gateways 192.168.10.1 to 192.168.60.1</li>
+                    <li>DHCP relay to 10.0.0.1</li>
+                    <li>802.1Q trunks to all access switches</li>
+                    <li>AAA new-model, SSH v2 only on VTY lines</li>
+                    <li>Uplink 10.0.0.2/30 to edge router</li>
+                  </ul>
+                </div>
+              </div>
             </div>
 
-            <figure class="project-visual">
-              <svg class="topology" viewBox="0 0 360 232" role="img" aria-labelledby="topo-title">
-                <title id="topo-title">Simplified view: ASA firewall, multilayer core switch, WLC, SYSLOG/AAA server and VLANs 10 to 60</title>
-                <g class="links">
-                  <path d="M180 46v40"/>
-                  <path d="M82 109h28"/>
-                  <path d="M250 109h28"/>
-                  <path d="M180 132v28M35 160h290M35 160v16M93 160v16M151 160v16M209 160v16M267 160v16M325 160v16"/>
-                </g>
-                <g class="node">
-                  <rect x="120" y="10" width="120" height="36" rx="5"/>
-                  <text x="180" y="32">ASA FIREWALL</text>
-                </g>
-                <g class="node node--core">
-                  <rect x="110" y="86" width="140" height="46" rx="5"/>
-                  <text class="sub" x="180" y="104">multilayer</text>
-                  <text x="180" y="121">CORE SWITCH</text>
-                </g>
-                <g class="node">
-                  <rect x="10" y="91" width="72" height="36" rx="5"/>
-                  <text x="46" y="113">WLC</text>
-                </g>
-                <g class="node">
-                  <rect x="278" y="87" width="72" height="44" rx="5"/>
-                  <text x="314" y="105">SYSLOG</text>
-                  <text x="314" y="121">AAA</text>
-                </g>
-                <g class="node node--vlan">
-                  <rect x="10" y="176" width="50" height="46" rx="5"/><text class="sub" x="35" y="194">VLAN</text><text class="num" x="35" y="212">10</text>
-                  <rect x="68" y="176" width="50" height="46" rx="5"/><text class="sub" x="93" y="194">VLAN</text><text class="num" x="93" y="212">20</text>
-                  <rect x="126" y="176" width="50" height="46" rx="5"/><text class="sub" x="151" y="194">VLAN</text><text class="num" x="151" y="212">30</text>
-                  <rect x="184" y="176" width="50" height="46" rx="5"/><text class="sub" x="209" y="194">VLAN</text><text class="num" x="209" y="212">40</text>
-                  <rect x="242" y="176" width="50" height="46" rx="5"/><text class="sub" x="267" y="194">VLAN</text><text class="num" x="267" y="212">50</text>
-                  <rect x="300" y="176" width="50" height="46" rx="5"/><text class="sub" x="325" y="194">VLAN</text><text class="num" x="325" y="212">60</text>
-                </g>
-              </svg>
-              <figcaption>Simplified view of the design</figcaption>
-            </figure>
+            <div class="case-grid" data-reveal>
+              <div class="case-block">
+                <h4 class="block-title">VLAN plan</h4>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th scope="col">VLAN</th><th scope="col">Name</th><th scope="col">Subnet</th></tr></thead>
+                    <tbody>
+                      <tr><td>10</td><td>ADMIN</td><td>192.168.10.0/24</td></tr>
+                      <tr><td>20</td><td>EMP</td><td>192.168.20.0/24</td></tr>
+                      <tr><td>30</td><td>SERVERS</td><td>192.168.30.0/24</td></tr>
+                      <tr><td>40</td><td>IOT</td><td>192.168.40.0/24</td></tr>
+                      <tr><td>50</td><td>WIFI_CORP</td><td>192.168.50.0/24</td></tr>
+                      <tr><td>60</td><td>WIFI_GUEST</td><td>192.168.60.0/24</td></tr>
+                      <tr><td>200</td><td>DMZ</td><td>192.168.200.0/24</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="case-block">
+                <h4 class="block-title">Security controls in the design</h4>
+                <ul class="checklist">
+                  <li>Inter-VLAN routing on a Layer 3 core, with DHCP relayed to the edge router</li>
+                  <li>Guest Wi-Fi (VLAN 60) and IoT (VLAN 40) blocked from internal VLANs with ACLs</li>
+                  <li>ASA firewall with inside and DMZ zones and DMZ access lists</li>
+                  <li>Port security with sticky MAC addresses on user ports</li>
+                  <li>SSH v2-only management with AAA on the core switch</li>
+                  <li>Every switch and router logs to a central syslog server</li>
+                </ul>
+              </div>
+            </div>
           </article>
 
-          <article class="project project--feature" data-reveal>
-            <div class="project-text">
-              <p class="project-meta">Hardware security <span aria-hidden="true">·</span> Senior project</p>
-              <h3>Smart Lock with PIN &amp; Facial Recognition</h3>
-              <p>Two-factor lock built with Python, OpenCV, Arduino and Raspberry Pi. SQLite event logging, brute-force lockout, fully offline design.</p>
-              <ul class="stack">
-                <li>Python</li>
-                <li>OpenCV</li>
-                <li>Arduino</li>
-                <li>Raspberry Pi</li>
-                <li>SQLite</li>
-              </ul>
+          <!-- ---------- Smart lock ---------- -->
+          <article class="case" id="project-lock" aria-labelledby="p-lock">
+            <header class="case-head" data-reveal>
+              <p class="project-meta">Hardware security <span aria-hidden="true">·</span> Senior project, University of Bahrain</p>
+              <h3 id="p-lock">Smart Lock with PIN &amp; Facial Recognition</h3>
+              <p class="case-lead">Two-factor lock built with Python, OpenCV, Arduino and Raspberry Pi. SQLite event logging, brute-force lockout, fully offline design.</p>
+            </header>
+
+            <div class="case-split">
+              <div class="term" data-term>
+                <div class="term-bar">
+                  <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <div class="term-tabs" role="tablist" aria-label="Test run logs">
+                    <button type="button" role="tab" id="tab-2fa" aria-controls="log-2fa" aria-selected="true">2FA unlock</button>
+                    <button type="button" role="tab" id="tab-lockout" aria-controls="log-lockout" aria-selected="false" tabindex="-1">Lockout</button>
+                    <button type="button" role="tab" id="tab-liveness" aria-controls="log-liveness" aria-selected="false" tabindex="-1">Anti-spoofing</button>
+                  </div>
+                  <button type="button" class="term-replay" aria-label="Replay log">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
+                  </button>
+                </div>
+
+<pre class="term-body" role="tabpanel" id="log-2fa" aria-labelledby="tab-2fa" tabindex="0"><span class="tl"><span class="t-cmd"><span class="t-dim">(face_rec)</span> pi@****:~/face_project $ python3 lock_2faaa.py</span></span>
+<span class="tl"><span class="t-info">[INFO]</span> Loading encodings...</span>
+<span class="tl"><span class="t-info">[INFO]</span> Loaded 39 encodings.</span>
+<span class="tl"><span class="t-info">[INFO]</span> Connecting to Arduino on /dev/ttyACM0...</span>
+<span class="tl"><span class="t-info">[INFO]</span> Arduino connected!</span>
+<span class="tl"><span class="t-info">[INFO]</span> 2FA System started (PIN on Arduino → Face on Pi).</span>
+<span class="tl"><span class="t-info">[INFO]</span> Waiting for correct PIN from Arduino...</span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> ARDUINO_STARTED</span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> KEYPRESSED:*</span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> KEYPRESSED:*</span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> KEYPRESSED:*</span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> KEYPRESSED:*</span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> PIN_ENTERED:****</span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> <span class="t-ok">PIN_OK</span></span>
+<span class="tl"><span class="t-info">[INFO]</span> Correct PIN received from Arduino.</span>
+<span class="tl"><span class="t-info">[INFO]</span> Face session started. Look at the camera...</span>
+<span class="tl"><span class="t-ok">[ACCESS GRANTED]</span> Face recognized: &lt;enrolled user&gt;</span>
+<span class="tl"><span class="t-info">[INFO]</span> UNLOCK command sent to Arduino.</span>
+<span class="tl"><span class="t-ok">✓ FULL 2FA SUCCESS (PIN + FACE).</span></span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> UNLOCK_RECEIVED</span></pre>
+
+<pre class="term-body" role="tabpanel" id="log-lockout" aria-labelledby="tab-lockout" tabindex="0"><span class="tl">332|2025-11-22 03:00:03|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">333|2025-11-22 03:00:03|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">334|2025-11-22 03:00:03|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">335|2025-11-22 03:00:04|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">336|2025-11-22 03:00:05|ARDUINO|N/A|N/A|PIN_ENTERED:****</span>
+<span class="tl">337|2025-11-22 03:00:05|ARDUINO|N/A|N/A|<span class="t-bad">PIN_WRONG</span></span>
+<span class="tl">338|2025-11-22 03:00:07|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">339|2025-11-22 03:00:07|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">340|2025-11-22 03:00:08|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">341|2025-11-22 03:00:08|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">342|2025-11-22 03:00:09|ARDUINO|N/A|N/A|PIN_ENTERED:****</span>
+<span class="tl">343|2025-11-22 03:00:09|ARDUINO|N/A|N/A|<span class="t-bad">PIN_WRONG</span></span>
+<span class="tl">344|2025-11-22 03:00:10|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">345|2025-11-22 03:00:11|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">346|2025-11-22 03:00:11|ARDUINO|N/A|N/A|KEYPRESSED:*</span>
+<span class="tl">347|2025-11-22 03:00:12|ARDUINO|N/A|N/A|PIN_ENTERED:***</span>
+<span class="tl">348|2025-11-22 03:00:12|ARDUINO|N/A|N/A|<span class="t-bad">PIN_WRONG</span></span>
+<span class="tl">349|2025-11-22 03:00:12|ARDUINO|N/A|N/A|<span class="t-alert">LOCKOUT_ENABLED</span></span></pre>
+
+<pre class="term-body" role="tabpanel" id="log-liveness" aria-labelledby="tab-liveness" tabindex="0"><span class="tl"><span class="t-ard">[ARDUINO LOG]</span> PIN_ENTERED:****</span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> <span class="t-ok">PIN_OK</span></span>
+<span class="tl"><span class="t-info">[INFO]</span> Correct PIN received from Arduino.</span>
+<span class="tl"><span class="t-info">[INFO]</span> Face session started. Look at the camera...</span>
+<span class="tl"><span class="t-info">[INFO]</span> Authorized face detected. Checking liveness...</span>
+<span class="tl"><span class="t-warn">[INFO]</span> Face recognized, waiting for natural movement...</span>
+<span class="tl"><span class="t-warn">[INFO]</span> Face recognized, waiting for natural movement...</span>
+<span class="tl"><span class="t-warn">[INFO]</span> Face recognized, waiting for natural movement...</span>
+<span class="tl"><span class="t-ok">[ACCESS GRANTED]</span> Face + Liveness OK for: &lt;enrolled user&gt;</span>
+<span class="tl"><span class="t-info">[INFO]</span> UNLOCK command sent to Arduino.</span>
+<span class="tl"><span class="t-ok">✓ FULL 2FA SUCCESS (PIN + FACE + LIVENESS).</span></span>
+<span class="tl"><span class="t-ard">[ARDUINO LOG]</span> UNLOCK_RECEIVED</span></pre>
+
+                <p class="term-note">Excerpts from test runs. PINs, key presses and the enrolled user's name are masked.</p>
+              </div>
+
+              <div class="case-side" data-reveal>
+                <h4 class="block-title">How it works</h4>
+                <ol class="steps">
+                  <li><span class="step-k">PIN</span> entered on a 4×4 keypad and verified by the Arduino</li>
+                  <li><span class="step-k">PIN_OK</span> sent to the Raspberry Pi over serial</li>
+                  <li><span class="step-k">FACE</span> captured by the camera and matched against enrolled encodings</li>
+                  <li><span class="step-k">UNLOCK</span> sent back to the Arduino, which drives the servo</li>
+                  <li><span class="step-k">LOG</span> every attempt written to a local SQLite database</li>
+                </ol>
+
+                <h4 class="block-title">Security controls</h4>
+                <ul class="checklist">
+                  <li>Two factors: a PIN (something you know) and a face (something you are)</li>
+                  <li>Lockout after 3 consecutive wrong PINs</li>
+                  <li>Liveness check against photo spoofing</li>
+                  <li>Fully offline: no cloud and no network attack surface</li>
+                  <li>Audit trail: timestamp, event type, PIN status, face status and result</li>
+                </ul>
+              </div>
             </div>
 
-            <figure class="project-visual flow">
-              <ol class="flow-steps">
-                <li><span class="flow-k">Factor 1</span>PIN</li>
-                <li><span class="flow-k">Factor 2</span>Face</li>
-                <li class="flow-ok"><span class="flow-k">Result</span>Unlock</li>
-              </ol>
-              <ul class="flow-notes">
-                <li>Brute-force attempts trigger a lockout</li>
-                <li>Events logged to SQLite</li>
-                <li>Runs fully offline</li>
-              </ul>
-            </figure>
+            <ul class="stack stack--case">
+              <li>Python</li>
+              <li>OpenCV</li>
+              <li>face_recognition</li>
+              <li>Arduino</li>
+              <li>Raspberry Pi</li>
+              <li>SQLite</li>
+              <li>4×4 keypad</li>
+              <li>Servo</li>
+            </ul>
           </article>
 
-          <div class="project-grid">
-            <article class="project project--card" data-reveal>
-              <p class="project-meta">Website <span aria-hidden="true">·</span> Live</p>
-              <h3>Hakeem Glass website</h3>
-              <p>Multi-section business site with hero, services, gallery and contact sections, deployed on Netlify.</p>
-              <a class="project-link" href="https://www.hakeemglass.com" target="_blank" rel="noopener noreferrer">
-                hakeemglass.com
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
-                <span class="visually-hidden">(opens in a new tab)</span>
-              </a>
-            </article>
+          <!-- ---------- School network ---------- -->
+          <article class="case" id="project-school" aria-labelledby="p-school">
+            <header class="case-head" data-reveal>
+              <p class="project-meta">Network design <span aria-hidden="true">·</span> Side project</p>
+              <h3 id="p-school">School Network Design</h3>
+              <p class="case-lead">A network for a school with an Arabic and a British department, two floors each, built in Cisco Packet Tracer: a subnet per floor, VLANs by role, two routers over a serial link and central DHCP, DNS and web servers.</p>
+            </header>
 
-            <article class="project project--card" data-reveal>
-              <p class="project-meta">Website <span aria-hidden="true">·</span> Live</p>
-              <h3>Pull n Push website</h3>
-              <p>Site for a luxury door handles shop in Bahrain.</p>
-              <a class="project-link" href="https://pullnpushwll.com" target="_blank" rel="noopener noreferrer">
-                pullnpushwll.com
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
-                <span class="visually-hidden">(opens in a new tab)</span>
-              </a>
-            </article>
+            <div class="console" data-topology data-default="R1">
+              <div class="console-bar">
+                <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="console-title">Packet Tracer <span aria-hidden="true">·</span> logical view</span>
+                <span class="console-meta">42 devices <span aria-hidden="true">·</span> 41 links</span>
+                <div class="console-zoom" role="group" aria-label="Diagram zoom">
+                  <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                  <button type="button" data-zoom="fit">Fit</button>
+                  <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                </div>
+              </div>
+              <div class="pt-viewport pt-viewport--wide" tabindex="0" role="region" aria-label="School network topology diagram. Scroll to pan.">
+                <svg class="pt-canvas" viewBox="39 -38 1763 790" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Network topology">
+<rect class="pt-bg" x="39" y="-38" width="1763" height="790"/>
+<rect class="pt-zone" x="1167" y="228" width="578" height="164" fill="rgb(170,170,255)"/>
+<rect class="pt-zone" x="1168" y="566" width="585" height="138" fill="rgb(255,230,233)"/>
+<rect class="pt-zone" x="86" y="538" width="505" height="168" fill="rgb(170,255,127)"/>
+<rect class="pt-zone" x="85" y="378" width="504" height="157" fill="rgb(85,255,127)"/>
+<rect class="pt-zone" x="1169" y="396" width="579" height="170" fill="rgb(255,137,139)"/>
+<rect class="pt-zone" x="686" y="445" width="353" height="251" fill="rgb(255,255,0)"/>
+<rect class="pt-zone" x="1166" y="11" width="579" height="214" fill="rgb(255,170,255)"/>
+<rect class="pt-zone" x="86" y="206" width="503" height="163" fill="rgb(255,255,127)"/>
+<rect class="pt-zone" x="88" y="9" width="501" height="194" fill="rgb(85,255,255)"/>
+<g class="pt-links">
+<g class="pt-link-g" data-a="Switch7" data-b="DHCP">
+<line class="pt-link" x1="848.5" y1="477.0" x2="718.5" y2="593.0"><title>Switch7 FastEthernet0/1 ↔ DHCP FastEthernet0</title></line>
+<circle class="pt-light" cx="827.6" cy="495.6" r="3.2"/>
+<circle class="pt-light" cx="739.4" cy="574.4" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="DNS" data-b="Switch7">
+<line class="pt-link" x1="849.5" y1="613.0" x2="848.5" y2="477.0"><title>DNS FastEthernet0 ↔ Switch7 FastEthernet0/2</title></line>
+<circle class="pt-light" cx="849.3" cy="585.0" r="3.2"/>
+<circle class="pt-light" cx="848.7" cy="505.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Web server" data-b="Switch7">
+<line class="pt-link" x1="967.5" y1="591.0" x2="848.5" y2="477.0"><title>Web server FastEthernet0 ↔ Switch7 FastEthernet0/3</title></line>
+<circle class="pt-light" cx="947.3" cy="571.6" r="3.2"/>
+<circle class="pt-light" cx="868.7" cy="496.4" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch1" data-b="Printer3">
+<line class="pt-link" x1="557.5" y1="528.0" x2="296.5" y2="661.0"><title>Switch1 FastEthernet0/1 ↔ Printer3 FastEthernet0</title></line>
+<circle class="pt-light" cx="532.6" cy="540.7" r="3.2"/>
+<circle class="pt-light" cx="321.4" cy="648.3" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC24" data-b="Switch1">
+<line class="pt-link" x1="166.0" y1="600.0" x2="557.5" y2="528.0"><title>PC24 FastEthernet0 ↔ Switch1 FastEthernet0/3</title></line>
+<circle class="pt-light" cx="193.5" cy="594.9" r="3.2"/>
+<circle class="pt-light" cx="530.0" cy="533.1" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC23" data-b="Switch1">
+<line class="pt-link" x1="119.0" y1="557.0" x2="557.5" y2="528.0"><title>PC23 FastEthernet0 ↔ Switch1 FastEthernet0/4</title></line>
+<circle class="pt-light" cx="146.9" cy="555.2" r="3.2"/>
+<circle class="pt-light" cx="529.6" cy="529.8" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Printer2" data-b="Switch1">
+<line class="pt-link" x1="151.5" y1="478.0" x2="557.5" y2="528.0"><title>Printer2 FastEthernet0 ↔ Switch1 FastEthernet0/5</title></line>
+<circle class="pt-light" cx="179.3" cy="481.4" r="3.2"/>
+<circle class="pt-light" cx="529.7" cy="524.6" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC25" data-b="Switch1">
+<line class="pt-link" x1="224.0" y1="648.0" x2="557.5" y2="528.0"><title>PC25 FastEthernet0 ↔ Switch1 FastEthernet0/6</title></line>
+<circle class="pt-light" cx="250.3" cy="638.5" r="3.2"/>
+<circle class="pt-light" cx="531.2" cy="537.5" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC22" data-b="Switch1">
+<line class="pt-link" x1="192.0" y1="430.0" x2="557.5" y2="528.0"><title>PC22 FastEthernet0 ↔ Switch1 FastEthernet0/7</title></line>
+<circle class="pt-light" cx="219.0" cy="437.3" r="3.2"/>
+<circle class="pt-light" cx="530.5" cy="520.7" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC26" data-b="Switch1">
+<line class="pt-link" x1="284.0" y1="407.0" x2="557.5" y2="528.0"><title>PC26 FastEthernet0 ↔ Switch1 FastEthernet0/8</title></line>
+<circle class="pt-light" cx="309.6" cy="418.3" r="3.2"/>
+<circle class="pt-light" cx="531.9" cy="516.7" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC0(2)" data-b="Switch1">
+<line class="pt-link" x1="371.0" y1="407.0" x2="557.5" y2="528.0"><title>PC0(2) FastEthernet0 ↔ Switch1 FastEthernet0/9</title></line>
+<circle class="pt-light" cx="394.5" cy="422.2" r="3.2"/>
+<circle class="pt-light" cx="534.0" cy="512.8" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Printer1" data-b="Switch0">
+<line class="pt-link" x1="320.5" y1="328.0" x2="562.5" y2="203.0"><title>Printer1 FastEthernet0 ↔ Switch0 FastEthernet0/1</title></line>
+<circle class="pt-light" cx="345.4" cy="315.2" r="3.2"/>
+<circle class="pt-light" cx="537.6" cy="215.8" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC2" data-b="Switch0">
+<line class="pt-link" x1="242.0" y1="321.0" x2="562.5" y2="203.0"><title>PC2 FastEthernet0 ↔ Switch0 FastEthernet0/2</title></line>
+<circle class="pt-light" cx="268.3" cy="311.3" r="3.2"/>
+<circle class="pt-light" cx="536.2" cy="212.7" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Printer0" data-b="Switch0">
+<line class="pt-link" x1="238.5" y1="42.0" x2="562.5" y2="203.0"><title>Printer0 FastEthernet0 ↔ Switch0 FastEthernet0/3</title></line>
+<circle class="pt-light" cx="263.6" cy="54.5" r="3.2"/>
+<circle class="pt-light" cx="537.4" cy="190.5" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC17" data-b="Switch0">
+<line class="pt-link" x1="154.0" y1="234.0" x2="562.5" y2="203.0"><title>PC17 FastEthernet0 ↔ Switch0 FastEthernet0/4</title></line>
+<circle class="pt-light" cx="181.9" cy="231.9" r="3.2"/>
+<circle class="pt-light" cx="534.6" cy="205.1" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch0" data-b="PC0">
+<line class="pt-link" x1="562.5" y1="203.0" x2="140.0" y2="163.0"><title>Switch0 FastEthernet0/5 ↔ PC0 FastEthernet0</title></line>
+<circle class="pt-light" cx="534.6" cy="200.4" r="3.2"/>
+<circle class="pt-light" cx="167.9" cy="165.6" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC19" data-b="Switch0">
+<line class="pt-link" x1="183.0" y1="125.0" x2="562.5" y2="203.0"><title>PC19 FastEthernet0 ↔ Switch0 FastEthernet0/6</title></line>
+<circle class="pt-light" cx="210.4" cy="130.6" r="3.2"/>
+<circle class="pt-light" cx="535.1" cy="197.4" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch0" data-b="PC20">
+<line class="pt-link" x1="562.5" y1="203.0" x2="160.0" y2="67.0"><title>Switch0 FastEthernet0/7 ↔ PC20 FastEthernet0</title></line>
+<circle class="pt-light" cx="536.0" cy="194.0" r="3.2"/>
+<circle class="pt-light" cx="186.5" cy="76.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC21" data-b="Switch0">
+<line class="pt-link" x1="202.0" y1="282.0" x2="562.5" y2="203.0"><title>PC21 FastEthernet0 ↔ Switch0 FastEthernet0/8</title></line>
+<circle class="pt-light" cx="229.4" cy="276.0" r="3.2"/>
+<circle class="pt-light" cx="535.1" cy="209.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="PC16">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="1586.0" y2="65.0"><title>Switch2 FastEthernet0/1 ↔ PC16 FastEthernet0</title></line>
+<circle class="pt-light" cx="1263.0" cy="212.4" r="3.2"/>
+<circle class="pt-light" cx="1560.5" cy="76.6" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="PC15">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="1656.0" y2="87.0"><title>Switch2 FastEthernet0/2 ↔ PC15 FastEthernet0</title></line>
+<circle class="pt-light" cx="1264.1" cy="215.3" r="3.2"/>
+<circle class="pt-light" cx="1629.4" cy="95.7" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="Printer4">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="1704.5" y2="116.0"><title>Switch2 FastEthernet0/3 ↔ Printer4 FastEthernet0</title></line>
+<circle class="pt-light" cx="1264.8" cy="217.7" r="3.2"/>
+<circle class="pt-light" cx="1677.2" cy="122.3" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="PC14">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="1721.0" y2="168.0"><title>Switch2 FastEthernet0/4 ↔ PC14 FastEthernet0</title></line>
+<circle class="pt-light" cx="1265.3" cy="220.8" r="3.2"/>
+<circle class="pt-light" cx="1693.2" cy="171.2" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="PC13">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="1722.0" y2="248.0"><title>Switch2 FastEthernet0/5 ↔ PC13 FastEthernet0</title></line>
+<circle class="pt-light" cx="1265.5" cy="225.4" r="3.2"/>
+<circle class="pt-light" cx="1694.0" cy="246.6" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="PC12">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="1689.0" y2="305.0"><title>Switch2 FastEthernet0/6 ↔ PC12 FastEthernet0</title></line>
+<circle class="pt-light" cx="1265.1" cy="228.9" r="3.2"/>
+<circle class="pt-light" cx="1661.4" cy="300.1" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="PC10">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="1521.0" y2="330.0"><title>Switch2 FastEthernet0/7 ↔ PC10 FastEthernet0</title></line>
+<circle class="pt-light" cx="1263.7" cy="233.8" r="3.2"/>
+<circle class="pt-light" cx="1494.8" cy="320.2" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="Printer5">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="1625.5" y2="322.0"><title>Switch2 FastEthernet0/8 ↔ Printer5 FastEthernet0</title></line>
+<circle class="pt-light" cx="1264.6" cy="230.9" r="3.2"/>
+<circle class="pt-light" cx="1598.4" cy="315.1" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch3" data-b="PC8">
+<line class="pt-link" x1="1224.5" y1="556.0" x2="1583.0" y2="423.0"><title>Switch3 FastEthernet0/1 ↔ PC8 FastEthernet0</title></line>
+<circle class="pt-light" cx="1250.8" cy="546.3" r="3.2"/>
+<circle class="pt-light" cx="1556.7" cy="432.7" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="PC7" data-b="Switch3">
+<line class="pt-link" x1="1646.0" y1="438.0" x2="1224.5" y2="556.0"><title>PC7 FastEthernet0 ↔ Switch3 FastEthernet0/2</title></line>
+<circle class="pt-light" cx="1619.0" cy="445.5" r="3.2"/>
+<circle class="pt-light" cx="1251.5" cy="548.5" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch3" data-b="Printer6">
+<line class="pt-link" x1="1224.5" y1="556.0" x2="1706.5" y2="464.0"><title>Switch3 FastEthernet0/3 ↔ Printer6 FastEthernet0</title></line>
+<circle class="pt-light" cx="1252.0" cy="550.8" r="3.2"/>
+<circle class="pt-light" cx="1679.0" cy="469.2" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch3" data-b="PC9">
+<line class="pt-link" x1="1224.5" y1="556.0" x2="1727.0" y2="527.0"><title>Switch3 FastEthernet0/4 ↔ PC9 FastEthernet0</title></line>
+<circle class="pt-light" cx="1252.5" cy="554.4" r="3.2"/>
+<circle class="pt-light" cx="1699.0" cy="528.6" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch3" data-b="PC3">
+<line class="pt-link" x1="1224.5" y1="556.0" x2="1711.0" y2="599.0"><title>Switch3 FastEthernet0/5 ↔ PC3 FastEthernet0</title></line>
+<circle class="pt-light" cx="1252.4" cy="558.5" r="3.2"/>
+<circle class="pt-light" cx="1683.1" cy="596.5" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch3" data-b="PC6">
+<line class="pt-link" x1="1224.5" y1="556.0" x2="1664.0" y2="636.0"><title>Switch3 FastEthernet0/6 ↔ PC6 FastEthernet0</title></line>
+<circle class="pt-light" cx="1252.0" cy="561.0" r="3.2"/>
+<circle class="pt-light" cx="1636.5" cy="631.0" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch3" data-b="PC1">
+<line class="pt-link" x1="1224.5" y1="556.0" x2="1597.0" y2="642.0"><title>Switch3 FastEthernet0/7 ↔ PC1 FastEthernet0</title></line>
+<circle class="pt-light" cx="1251.8" cy="562.3" r="3.2"/>
+<circle class="pt-light" cx="1569.7" cy="635.7" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch3" data-b="Printer7">
+<line class="pt-link" x1="1224.5" y1="556.0" x2="1528.5" y2="645.0"><title>Switch3 FastEthernet0/8 ↔ Printer7 FastEthernet0</title></line>
+<circle class="pt-light" cx="1251.4" cy="563.9" r="3.2"/>
+<circle class="pt-light" cx="1501.6" cy="637.1" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch0" data-b="R1">
+<line class="pt-link" x1="562.5" y1="203.0" x2="759.5" y2="370.0"><title>Switch0 FastEthernet0/9 ↔ R1 GigabitEthernet0/0</title></line>
+<circle class="pt-light" cx="583.9" cy="221.1" r="3.2"/>
+<circle class="pt-light" cx="738.1" cy="351.9" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="R1" data-b="Switch1">
+<line class="pt-link" x1="759.5" y1="370.0" x2="557.5" y2="528.0"><title>R1 GigabitEthernet0/1 ↔ Switch1 FastEthernet0/10</title></line>
+<circle class="pt-light" cx="737.4" cy="387.3" r="3.2"/>
+<circle class="pt-light" cx="579.6" cy="510.7" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch2" data-b="R2">
+<line class="pt-link" x1="1237.5" y1="224.0" x2="983.5" y2="366.0"><title>Switch2 FastEthernet0/9 ↔ R2 GigabitEthernet0/0</title></line>
+<circle class="pt-light" cx="1213.1" cy="237.7" r="3.2"/>
+<circle class="pt-light" cx="1007.9" cy="352.3" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="Switch3" data-b="R2">
+<line class="pt-link" x1="1224.5" y1="556.0" x2="983.5" y2="366.0"><title>Switch3 FastEthernet0/9 ↔ R2 GigabitEthernet0/1</title></line>
+<circle class="pt-light" cx="1202.5" cy="538.7" r="3.2"/>
+<circle class="pt-light" cx="1005.5" cy="383.3" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="R1" data-b="Switch7">
+<line class="pt-link" x1="759.5" y1="370.0" x2="848.5" y2="477.0"><title>R1 GigabitEthernet0/2 ↔ Switch7 FastEthernet0/4</title></line>
+<circle class="pt-light" cx="777.4" cy="391.5" r="3.2"/>
+<circle class="pt-light" cx="830.6" cy="455.5" r="3.2"/>
+</g>
+<g class="pt-link-g" data-a="R1" data-b="R2">
+<path class="pt-link pt-link--serial" d="M759.5 370.0L865.5 361.0L877.5 375.0L983.5 366.0"><title>R1 Serial0/0/0 ↔ R2 Serial0/0/0</title></path>
+<circle class="pt-light" cx="787.5" cy="369.5" r="3.2"/>
+<circle class="pt-light" cx="955.5" cy="366.5" r="3.2"/>
+</g>
+</g>
+<text class="pt-note" x="1204" y="62"><tspan x="1204" dy="0">First floor</tspan><tspan x="1204" dy="1.2em">192.168.0.64</tspan></text>
+<text class="pt-note" x="440" y="602"><tspan x="440" dy="0">Vlan 40: Student Pcs</tspan><tspan x="440" dy="1.2em">(Fa0/15-Fa0/19)</tspan></text>
+<text class="pt-note" x="354" y="21"><tspan x="354" dy="0">Arabic Department</tspan></text>
+<text class="pt-note" x="1198" y="424"><tspan x="1198" dy="0">Second floor</tspan><tspan x="1198" dy="1.2em">192.168.0.96</tspan></text>
+<text class="pt-note" x="430" y="293"><tspan x="430" dy="0">Vlan 20 : Staff</tspan><tspan x="430" dy="1.2em">(Fa0/15-Fa0/19)</tspan></text>
+<text class="pt-note" x="485" y="46"><tspan x="485" dy="0">First floor</tspan><tspan x="485" dy="1.2em">192.168.0.0</tspan></text>
+<text class="pt-note" x="1327" y="114"><tspan x="1327" dy="0">Vlan 10 :Management</tspan><tspan x="1327" dy="1.2em">(Fa0/20-Fa0/24)</tspan></text>
+<text class="pt-note" x="1289" y="324"><tspan x="1289" dy="0">Vlan 20 :Staff</tspan><tspan x="1289" dy="1.2em">(Fa0/15-Fa0/19)</tspan></text>
+<text class="pt-note" x="1303" y="637"><tspan x="1303" dy="0">Vlan 40 :Students Pcs</tspan><tspan x="1303" dy="1.2em">(Fa0/15-Fa0/19)</tspan></text>
+<text class="pt-note" x="930" y="476"><tspan x="930" dy="0">192.168.0.128</tspan></text>
+<text class="pt-note" x="465" y="400"><tspan x="465" dy="0">Second floor</tspan><tspan x="465" dy="1.2em">192.168.0.32</tspan></text>
+<text class="pt-note" x="1176" y="26"><tspan x="1176" dy="0">British Department</tspan></text>
+<text class="pt-note" x="1304" y="476"><tspan x="1304" dy="0">Vlan 30: Teachers</tspan><tspan x="1304" dy="1.2em">(Fa0/20-Fa0/24)</tspan></text>
+<text class="pt-note" x="260" y="502"><tspan x="260" dy="0">Vlan30:Teachers</tspan><tspan x="260" dy="1.2em">(Fa0/20-Fa0/24)</tspan></text>
+<text class="pt-note" x="359" y="114"><tspan x="359" dy="0">Vlan 10 :Management</tspan><tspan x="359" dy="1.2em">(Fa0/20-Fa0/24)</tspan></text>
+<g class="pt-devices">
+<g class="pt-dev pt-dev--pc" data-name="PC0" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC0 (PC-PT)</title>
+<rect class="pt-hit" x="115.0" y="140.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="121.0" y="146.0" width="38" height="34"/>
+<text class="pt-label" x="140.0" y="195.0">PC0</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC0(2)" data-model="PC-PT" data-kind="PC" data-info="Endpoint|IP 192.168.0.34/27">
+<title>PC0(2) (PC-PT)</title>
+<rect class="pt-hit" x="346.0" y="384.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="352.0" y="390.0" width="38" height="34"/>
+<text class="pt-label" x="371.0" y="439.0">PC0(2)</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC2" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC2 (PC-PT)</title>
+<rect class="pt-hit" x="217.0" y="298.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="223.0" y="304.0" width="38" height="34"/>
+<text class="pt-label" x="242.0" y="353.0">PC2</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC6" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC6 (PC-PT)</title>
+<rect class="pt-hit" x="1639.0" y="613.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1645.0" y="619.0" width="38" height="34"/>
+<text class="pt-label" x="1664.0" y="668.0">PC6</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC8" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC8 (PC-PT)</title>
+<rect class="pt-hit" x="1558.0" y="400.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1564.0" y="406.0" width="38" height="34"/>
+<text class="pt-label" x="1583.0" y="455.0">PC8</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC10" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC10 (PC-PT)</title>
+<rect class="pt-hit" x="1496.0" y="307.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1502.0" y="313.0" width="38" height="34"/>
+<text class="pt-label" x="1521.0" y="362.0">PC10</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC12" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC12 (PC-PT)</title>
+<rect class="pt-hit" x="1664.0" y="282.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1670.0" y="288.0" width="38" height="34"/>
+<text class="pt-label" x="1689.0" y="337.0">PC12</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer0" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint">
+<title>Printer0 (Printer-PT)</title>
+<rect class="pt-hit" x="214.5" y="21.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="220.5" y="27.0" width="36" height="30"/>
+<text class="pt-label" x="238.5" y="72.0">Printer0</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer1" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint">
+<title>Printer1 (Printer-PT)</title>
+<rect class="pt-hit" x="296.5" y="307.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="302.5" y="313.0" width="36" height="30"/>
+<text class="pt-label" x="320.5" y="358.0">Printer1</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer2" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint">
+<title>Printer2 (Printer-PT)</title>
+<rect class="pt-hit" x="127.5" y="457.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="133.5" y="463.0" width="36" height="30"/>
+<text class="pt-label" x="151.5" y="508.0">Printer2</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer3" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint">
+<title>Printer3 (Printer-PT)</title>
+<rect class="pt-hit" x="272.5" y="640.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="278.5" y="646.0" width="36" height="30"/>
+<text class="pt-label" x="296.5" y="691.0">Printer3</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer4" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint">
+<title>Printer4 (Printer-PT)</title>
+<rect class="pt-hit" x="1680.5" y="95.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="1686.5" y="101.0" width="36" height="30"/>
+<text class="pt-label" x="1704.5" y="146.0">Printer4</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer5" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint">
+<title>Printer5 (Printer-PT)</title>
+<rect class="pt-hit" x="1601.5" y="301.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="1607.5" y="307.0" width="36" height="30"/>
+<text class="pt-label" x="1625.5" y="352.0">Printer5</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer6" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint">
+<title>Printer6 (Printer-PT)</title>
+<rect class="pt-hit" x="1682.5" y="443.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="1688.5" y="449.0" width="36" height="30"/>
+<text class="pt-label" x="1706.5" y="494.0">Printer6</text>
+</g>
+<g class="pt-dev pt-dev--printer" data-name="Printer7" data-model="Printer-PT" data-kind="Printer" data-info="Endpoint">
+<title>Printer7 (Printer-PT)</title>
+<rect class="pt-hit" x="1504.5" y="624.0" width="48" height="60" rx="6"/>
+<use href="#pt-printer" x="1510.5" y="630.0" width="36" height="30"/>
+<text class="pt-label" x="1528.5" y="675.0">Printer7</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch7" data-model="2960-24TT" data-kind="Switch" data-info="Server switch|Subnet 192.168.0.128/27" tabindex="0" role="button" aria-label="Switch7, Switch">
+<title>Switch7 (2960-24TT)</title>
+<rect class="pt-hit" x="817.5" y="456.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="823.5" y="462.0" width="50" height="30"/>
+<text class="pt-label" x="848.5" y="507.0">Switch7</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="DHCP" data-model="Server-PT" data-kind="Server" data-info="DHCP server|IP 192.168.0.131/27|Hands out addresses to every floor via relay" tabindex="0" role="button" aria-label="DHCP, Server">
+<title>DHCP (Server-PT)</title>
+<rect class="pt-hit" x="697.5" y="566.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="703.5" y="572.0" width="30" height="42"/>
+<text class="pt-label" x="718.5" y="629.0">DHCP</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="DNS" data-model="Server-PT" data-kind="Server" data-info="DNS server|IP 192.168.0.132/27" tabindex="0" role="button" aria-label="DNS, Server">
+<title>DNS (Server-PT)</title>
+<rect class="pt-hit" x="828.5" y="586.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="834.5" y="592.0" width="30" height="42"/>
+<text class="pt-label" x="849.5" y="649.0">DNS</text>
+</g>
+<g class="pt-dev pt-dev--server is-infra" data-name="Web server" data-model="Server-PT" data-kind="Server" data-info="Web server|IP 192.168.0.136/27" tabindex="0" role="button" aria-label="Web server, Server">
+<title>Web server (Server-PT)</title>
+<rect class="pt-hit" x="946.5" y="564.0" width="42" height="72" rx="6"/>
+<use href="#pt-server" x="952.5" y="570.0" width="30" height="42"/>
+<text class="pt-label" x="967.5" y="627.0">Web server</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch0" data-model="2960-24TT" data-kind="Switch" data-info="Access switch: Arabic dept, first floor|VLAN 10 Management (Fa0/20-24), VLAN 20 Staff (Fa0/15-19)|Port security with sticky MAC|Management IP 172.17.99.11 (VLAN 99)" tabindex="0" role="button" aria-label="Switch0, Switch">
+<title>Switch0 (2960-24TT)</title>
+<rect class="pt-hit" x="531.5" y="182.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="537.5" y="188.0" width="50" height="30"/>
+<text class="pt-label" x="562.5" y="233.0">Switch0</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch1" data-model="2960-24TT" data-kind="Switch" data-info="Access switch: Arabic dept, second floor|VLAN 30 Teachers (Fa0/20-24), VLAN 40 Students (Fa0/15-19)|Port security with sticky MAC|Management IP 172.17.99.12 (VLAN 99)" tabindex="0" role="button" aria-label="Switch1, Switch">
+<title>Switch1 (2960-24TT)</title>
+<rect class="pt-hit" x="526.5" y="507.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="532.5" y="513.0" width="50" height="30"/>
+<text class="pt-label" x="557.5" y="558.0">Switch1</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch2" data-model="2960-24TT" data-kind="Switch" data-info="Access switch: British dept, first floor|VLAN 10 Management (Fa0/20-24), VLAN 20 Staff (Fa0/15-19)|Port security with sticky MAC|Management IP 172.17.99.14 (VLAN 99)" tabindex="0" role="button" aria-label="Switch2, Switch">
+<title>Switch2 (2960-24TT)</title>
+<rect class="pt-hit" x="1206.5" y="203.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="1212.5" y="209.0" width="50" height="30"/>
+<text class="pt-label" x="1237.5" y="254.0">Switch2</text>
+</g>
+<g class="pt-dev pt-dev--switch is-infra" data-name="Switch3" data-model="2960-24TT" data-kind="Switch" data-info="Access switch: British dept, second floor|VLAN 30 Teachers (Fa0/20-24), VLAN 40 Students (Fa0/15-19)|Port security with sticky MAC|Management IP 172.17.99.13 (VLAN 99)" tabindex="0" role="button" aria-label="Switch3, Switch">
+<title>Switch3 (2960-24TT)</title>
+<rect class="pt-hit" x="1193.5" y="535.0" width="62" height="60" rx="6"/>
+<use href="#pt-switch" x="1199.5" y="541.0" width="50" height="30"/>
+<text class="pt-label" x="1224.5" y="586.0">Switch3</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC1" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC1 (PC-PT)</title>
+<rect class="pt-hit" x="1572.0" y="619.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1578.0" y="625.0" width="38" height="34"/>
+<text class="pt-label" x="1597.0" y="674.0">PC1</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC3" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC3 (PC-PT)</title>
+<rect class="pt-hit" x="1686.0" y="576.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1692.0" y="582.0" width="38" height="34"/>
+<text class="pt-label" x="1711.0" y="631.0">PC3</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC7" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC7 (PC-PT)</title>
+<rect class="pt-hit" x="1621.0" y="415.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1627.0" y="421.0" width="38" height="34"/>
+<text class="pt-label" x="1646.0" y="470.0">PC7</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC9" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC9 (PC-PT)</title>
+<rect class="pt-hit" x="1702.0" y="504.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1708.0" y="510.0" width="38" height="34"/>
+<text class="pt-label" x="1727.0" y="559.0">PC9</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC13" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC13 (PC-PT)</title>
+<rect class="pt-hit" x="1697.0" y="225.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1703.0" y="231.0" width="38" height="34"/>
+<text class="pt-label" x="1722.0" y="280.0">PC13</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC14" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC14 (PC-PT)</title>
+<rect class="pt-hit" x="1696.0" y="145.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1702.0" y="151.0" width="38" height="34"/>
+<text class="pt-label" x="1721.0" y="200.0">PC14</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC15" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC15 (PC-PT)</title>
+<rect class="pt-hit" x="1631.0" y="64.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1637.0" y="70.0" width="38" height="34"/>
+<text class="pt-label" x="1656.0" y="119.0">PC15</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC16" data-model="PC-PT" data-kind="PC" data-info="Endpoint|IP 192.168.0.66/27">
+<title>PC16 (PC-PT)</title>
+<rect class="pt-hit" x="1561.0" y="42.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="1567.0" y="48.0" width="38" height="34"/>
+<text class="pt-label" x="1586.0" y="97.0">PC16</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC17" data-model="PC-PT" data-kind="PC" data-info="Endpoint|IP 192.168.0.2/27">
+<title>PC17 (PC-PT)</title>
+<rect class="pt-hit" x="129.0" y="211.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="135.0" y="217.0" width="38" height="34"/>
+<text class="pt-label" x="154.0" y="266.0">PC17</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC19" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC19 (PC-PT)</title>
+<rect class="pt-hit" x="158.0" y="102.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="164.0" y="108.0" width="38" height="34"/>
+<text class="pt-label" x="183.0" y="157.0">PC19</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC20" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC20 (PC-PT)</title>
+<rect class="pt-hit" x="135.0" y="44.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="141.0" y="50.0" width="38" height="34"/>
+<text class="pt-label" x="160.0" y="99.0">PC20</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC21" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC21 (PC-PT)</title>
+<rect class="pt-hit" x="177.0" y="259.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="183.0" y="265.0" width="38" height="34"/>
+<text class="pt-label" x="202.0" y="314.0">PC21</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC22" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC22 (PC-PT)</title>
+<rect class="pt-hit" x="167.0" y="407.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="173.0" y="413.0" width="38" height="34"/>
+<text class="pt-label" x="192.0" y="462.0">PC22</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC23" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC23 (PC-PT)</title>
+<rect class="pt-hit" x="94.0" y="534.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="100.0" y="540.0" width="38" height="34"/>
+<text class="pt-label" x="119.0" y="589.0">PC23</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC24" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC24 (PC-PT)</title>
+<rect class="pt-hit" x="141.0" y="577.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="147.0" y="583.0" width="38" height="34"/>
+<text class="pt-label" x="166.0" y="632.0">PC24</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC25" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC25 (PC-PT)</title>
+<rect class="pt-hit" x="199.0" y="625.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="205.0" y="631.0" width="38" height="34"/>
+<text class="pt-label" x="224.0" y="680.0">PC25</text>
+</g>
+<g class="pt-dev pt-dev--pc" data-name="PC26" data-model="PC-PT" data-kind="PC" data-info="Endpoint">
+<title>PC26 (PC-PT)</title>
+<rect class="pt-hit" x="259.0" y="384.0" width="50" height="64" rx="6"/>
+<use href="#pt-pc" x="265.0" y="390.0" width="38" height="34"/>
+<text class="pt-label" x="284.0" y="439.0">PC26</text>
+</g>
+<g class="pt-dev pt-dev--router is-infra" data-name="R1" data-model="2911" data-kind="Router" data-info="Router R1|Gi0/0 192.168.0.1/27: Arabic dept, first floor|Gi0/1 192.168.0.33/27: Arabic dept, second floor|Gi0/2 192.168.0.129/27: servers|S0/0/0 192.168.0.161/27: serial link to R2|DHCP relay to 192.168.0.131|RIP routing|SSH-only remote access with local login" tabindex="0" role="button" aria-label="R1, Router">
+<title>R1 (2911)</title>
+<rect class="pt-hit" x="728.5" y="347.0" width="62" height="64" rx="6"/>
+<use href="#pt-router" x="734.5" y="353.0" width="50" height="34"/>
+<text class="pt-label" x="759.5" y="402.0">R1</text>
+</g>
+<g class="pt-dev pt-dev--router is-infra" data-name="R2" data-model="2911" data-kind="Router" data-info="Router R2|Gi0/0 192.168.0.65/27: British dept, first floor|Gi0/1 192.168.0.97/27: British dept, second floor|S0/0/0 192.168.0.162/27: serial link to R1|DHCP relay to 192.168.0.131|RIP routing" tabindex="0" role="button" aria-label="R2, Router">
+<title>R2 (2911)</title>
+<rect class="pt-hit" x="952.5" y="343.0" width="62" height="64" rx="6"/>
+<use href="#pt-router" x="958.5" y="349.0" width="50" height="34"/>
+<text class="pt-label" x="983.5" y="398.0">R2</text>
+</g>
+</g></svg>
+              </div>
+              <div class="inspector" aria-live="polite">
+                <p class="insp-label">Device inspector <span class="insp-hint">Click or tab to a device</span></p>
+                <div class="insp-content">
+                  <p class="insp-kind">Router <span aria-hidden="true">·</span> 2911</p>
+                  <p class="insp-name">R1</p>
+                  <ul class="insp-list">
+                    <li>Router R1</li>
+                    <li>Gi0/0 192.168.0.1/27: Arabic dept, first floor</li>
+                    <li>Gi0/1 192.168.0.33/27: Arabic dept, second floor</li>
+                    <li>Gi0/2 192.168.0.129/27: servers</li>
+                    <li>S0/0/0 192.168.0.161/27: serial link to R2</li>
+                    <li>DHCP relay to 192.168.0.131</li>
+                    <li>RIP routing</li>
+                    <li>SSH-only remote access with local login</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
 
-            <article class="project project--card" data-reveal>
-              <p class="project-meta">Automation <span aria-hidden="true">·</span> Accounting</p>
-              <h3>Bill-to-Excel accounting tool</h3>
-              <p>Staff upload photos of bills, the data is extracted and saved into Excel for account calculations.</p>
-              <ol class="mini-flow">
-                <li>Photo</li>
-                <li>Extract</li>
-                <li>Excel</li>
-              </ol>
-            </article>
+            <div class="case-grid" data-reveal>
+              <div class="case-block">
+                <h4 class="block-title">Addressing</h4>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th scope="col">Segment</th><th scope="col">Subnet</th><th scope="col">Gateway</th></tr></thead>
+                    <tbody>
+                      <tr><td>Arabic, 1st floor</td><td>192.168.0.0/27</td><td>R1 Gi0/0</td></tr>
+                      <tr><td>Arabic, 2nd floor</td><td>192.168.0.32/27</td><td>R1 Gi0/1</td></tr>
+                      <tr><td>British, 1st floor</td><td>192.168.0.64/27</td><td>R2 Gi0/0</td></tr>
+                      <tr><td>British, 2nd floor</td><td>192.168.0.96/27</td><td>R2 Gi0/1</td></tr>
+                      <tr><td>Servers</td><td>192.168.0.128/27</td><td>R1 Gi0/2</td></tr>
+                      <tr><td>R1 to R2 serial</td><td>192.168.0.160/27</td><td>S0/0/0</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="case-block">
+                <h4 class="block-title">Design points</h4>
+                <ul class="checklist">
+                  <li>First floors: VLAN 10 Management and VLAN 20 Staff. Second floors: VLAN 30 Teachers and VLAN 40 Students, each on fixed port ranges</li>
+                  <li>RIP routing between R1 and R2 over the serial link</li>
+                  <li>One central DHCP server, reached through DHCP relay on every router interface</li>
+                  <li>Port security with sticky MAC addresses on access switches</li>
+                  <li>SSH-only remote access on R1; switches managed on VLAN 99</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- Web & automation ---------- -->
+          <div class="subgroup" data-reveal>
+            <h3 class="subgroup-title"><span aria-hidden="true">//</span> Websites and automation</h3>
+            <div class="project-grid">
+              <article class="project project--card site-card">
+                <div class="site-bar" aria-hidden="true"><span class="console-dots"><i></i><i></i><i></i></span><span class="site-url">hakeemglass.com</span></div>
+                <p class="project-meta">Website <span aria-hidden="true">·</span> Live</p>
+                <h4>Hakeem Glass</h4>
+                <p>Multi-section business site with hero, services, gallery and contact sections, deployed on Netlify.</p>
+                <a class="project-link" href="https://www.hakeemglass.com" target="_blank" rel="noopener noreferrer">
+                  Visit hakeemglass.com
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </article>
+
+              <article class="project project--card site-card">
+                <div class="site-bar" aria-hidden="true"><span class="console-dots"><i></i><i></i><i></i></span><span class="site-url">hakeemdecor.com</span></div>
+                <p class="project-meta">Website <span aria-hidden="true">·</span> Live</p>
+                <h4>Hakeem Decor</h4>
+                <p>Business website for Hakeem Decor, taken from design through to deployment.</p>
+                <a class="project-link" href="https://hakeemdecor.com" target="_blank" rel="noopener noreferrer">
+                  Visit hakeemdecor.com
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </article>
+
+              <article class="project project--card site-card">
+                <div class="site-bar" aria-hidden="true"><span class="console-dots"><i></i><i></i><i></i></span><span class="site-url">pullnpushwll.com</span></div>
+                <p class="project-meta">Website <span aria-hidden="true">·</span> Live</p>
+                <h4>Pull n Push</h4>
+                <p>Site for a luxury door handles shop in Bahrain.</p>
+                <a class="project-link" href="https://pullnpushwll.com" target="_blank" rel="noopener noreferrer">
+                  Visit pullnpushwll.com
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </article>
+
+              <article class="project project--card">
+                <div class="site-bar" aria-hidden="true"><span class="console-dots"><i></i><i></i><i></i></span><span class="site-url">bill-to-excel</span></div>
+                <p class="project-meta">Automation <span aria-hidden="true">·</span> Accounting</p>
+                <h4>Bill-to-Excel accounting tool</h4>
+                <p>Staff upload photos of bills, the data is extracted and saved into Excel for account calculations.</p>
+                <ol class="mini-flow">
+                  <li>Photo</li>
+                  <li>Extract</li>
+                  <li>Excel</li>
+                </ol>
+              </article>
+            </div>
           </div>
 
         </div>
@@ -342,7 +1301,7 @@
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap section-grid">
         <header class="section-head">
-          <p class="vlan">VLAN 40</p>
+          <p class="vlan"><span class="vlan-id">VLAN 40</span><span class="vlan-path">~/experience</span></p>
           <h2 id="experience-title">Experience</h2>
         </header>
 
@@ -377,7 +1336,7 @@
     <section class="section" id="certifications" aria-labelledby="certifications-title">
       <div class="wrap section-grid">
         <header class="section-head">
-          <p class="vlan">VLAN 50</p>
+          <p class="vlan"><span class="vlan-id">VLAN 50</span><span class="vlan-path">~/certs</span></p>
           <h2 id="certifications-title">Certifications</h2>
         </header>
 
@@ -412,7 +1371,7 @@
     <section class="section" id="education" aria-labelledby="education-title">
       <div class="wrap section-grid">
         <header class="section-head">
-          <p class="vlan">VLAN 60</p>
+          <p class="vlan"><span class="vlan-id">VLAN 60</span><span class="vlan-path">~/education</span></p>
           <h2 id="education-title">Education</h2>
         </header>
 
@@ -441,7 +1400,7 @@
     <section class="section section--contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap section-grid">
         <header class="section-head">
-          <p class="vlan">VLAN 70</p>
+          <p class="vlan"><span class="vlan-id">VLAN 70</span><span class="vlan-path">~/contact</span></p>
           <h2 id="contact-title">Contact</h2>
         </header>
 
@@ -458,7 +1417,27 @@
             <span class="visually-hidden" role="status" aria-live="polite" id="copy-status"></span>
           </div>
 
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/97339221151" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.4 2.3 2.2 4.2 4.5 4.8l1.3-1.2 2 .8-.5 1.9c-3.9.2-7.6-3.4-7.6-7.3l1.9-.5.8 2z"/></svg>
+              Message on WhatsApp
+              <span class="visually-hidden">(opens in a new tab)</span>
+            </a>
+            <a class="btn btn-ghost" href="mailto:monthoor778@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              Send an email
+            </a>
+          </div>
+
           <ul class="socials">
+            <li>
+              <span class="social-label">WhatsApp</span>
+              <a href="https://wa.me/97339221151" target="_blank" rel="noopener noreferrer">
+                +973 3922 1151
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
+                <span class="visually-hidden">(WhatsApp, opens in a new tab)</span>
+              </a>
+            </li>
             <li>
               <span class="social-label">LinkedIn</span>
               <a href="https://www.linkedin.com/in/monther-abuhajir" target="_blank" rel="noopener noreferrer">
@@ -485,7 +1464,12 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>&copy; <span data-year>2026</span> Monther Abuhajir</p>
-      <p class="footer-note">Plain HTML, CSS and JavaScript. No cookies, no trackers, no third-party requests.</p>
+      <ul class="sec-report" aria-label="How this site protects visitors">
+        <li>CSP enforced</li>
+        <li>No cookies</li>
+        <li>No trackers</li>
+        <li>No third-party requests</li>
+      </ul>
       <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
