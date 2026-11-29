@@ -24,7 +24,7 @@ assets/
 ## Updating
 
 - **CV:** to update it, replace `assets/Monther_Abuhajir_CV.pdf` keeping the exact file name, then commit and push.
-- **Photo:** replace `assets/photo.jpg` (square works best). If the file is missing, the site shows a marked placeholder.
+- **Photo:** replace `assets/photo.jpg` (portrait 4:5 works best, e.g. 720×900). If the file is missing, the site shows a marked placeholder.
 - **Different Pages address:** if the site ends up at a URL other than the one above, update the `canonical`, `og:url`, `og:image` and `twitter:image` URLs near the top of `index.html`.
 
 ## Network diagrams
