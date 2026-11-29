@@ -37,7 +37,8 @@ diagram to be regenerated rather than editing the SVG by hand.
 ## Security notes
 
 - Strict Content-Security-Policy: only files from this site can load. The one inline script is allowed by its SHA-256 hash.
-  If you edit that inline line in `<head>`, regenerate the hash or the mobile menu falls back to the no-JS layout.
+  That inline line also makes the page always open at the top. If you edit it, regenerate the hash
+  or the mobile menu falls back to the no-JS layout.
 - No cookies, analytics, trackers or third-party requests.
 - External links use `rel="noopener noreferrer"`.
 

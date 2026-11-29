@@ -40,6 +40,23 @@
     });
   }
 
+  /* ---------- In-page links: scroll smoothly without leaving #section in the address ----------
+     A leftover #contact in the URL made phones reopen the page at the bottom. */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    // Move keyboard / screen-reader focus to the section without a second jump
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+
   /* ---------- Header border once the page scrolls ---------- */
   if (header) {
     var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
@@ -287,7 +304,7 @@
     btnIn.addEventListener('click', function () { applyZoom(level + 1); });
     btnOut.addEventListener('click', function () { applyZoom(level - 1); });
     var centerOn = function (g) {
-      if (!g) return;
+      if (!g || (vp.scrollWidth <= vp.clientWidth && vp.scrollHeight <= vp.clientHeight)) return;
       var r = g.getBoundingClientRect(), v = vp.getBoundingClientRect();
       vp.scrollLeft += (r.left + r.width / 2) - (v.left + vp.clientWidth / 2);
       vp.scrollTop += (r.top + r.height / 2) - (v.top + vp.clientHeight / 2);

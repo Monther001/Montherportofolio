@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Security: no third-party scripts, fonts or trackers. The one inline script below is allowed by its hash. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <!-- Security: no third-party scripts, fonts or trackers. The one inline script below is allowed by its hash.
+       It also makes the page always open at the top (clears any #section left in the address). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-srAAv5gAvo3vF6Z2GkRGxSBJujxm7zuzbSQy/h/Kw9o='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)</script>
 
   <title>Monther Abuhajir | Cybersecurity Graduate &amp; Specialist</title>
   <meta name="description" content="Monther Abuhajir is a cybersecurity graduate and specialist from the University of Bahrain, growing across security, networking and AI. Based in A'ali, Bahrain. See his enterprise network design, smart lock project and live websites.">
