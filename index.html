@@ -1390,22 +1390,92 @@
             </div>
           </div>
 
-          <!-- ---------- Automation ---------- -->
-          <div class="subgroup" data-reveal>
-            <h3 class="subgroup-title"><span aria-hidden="true">//</span> Automation</h3>
-            <div class="project-grid project-grid--one">
-              <article class="project project--card">
-                <div class="site-bar" aria-hidden="true"><span class="console-dots"><i></i><i></i><i></i></span><span class="site-url">bill-to-excel</span></div>
+          <!-- ---------- Automation: Bill-to-Excel (illustrated walkthrough) ---------- -->
+          <div class="subgroup">
+            <h3 class="subgroup-title" data-reveal><span aria-hidden="true">//</span> Automation</h3>
+            <article class="showcase-panel bill-panel" data-walk-solo data-reveal aria-labelledby="p-bill">
+              <div class="walk-stage bill-stage" data-step="0">
+                <div class="browser app-frame">
+                  <div class="browser-bar" aria-hidden="true"><span class="console-dots"><i></i><i></i><i></i></span><span class="site-url">bill-to-excel · workflow</span></div>
+                  <div class="bill-canvas">
+                    <div class="bf" aria-hidden="true">
+                      <div class="bf-node bf-node--photo">
+                        <div class="bf-phone">
+                          <div class="bf-phone-screen">
+                            <div class="receipt">
+                                <span class="r-head"></span>
+                                <span class="r-line r-f r-f1"></span>
+                                <span class="r-line r-f r-f2"></span>
+                                <span class="r-line"></span>
+                                <span class="r-line r-short"></span>
+                                <span class="r-line"></span>
+                                <span class="r-total r-f r-f3"></span>
+                              </div>
+                            <span class="bf-flash"></span>
+                          </div>
+                          <span class="bf-shutter"></span>
+                        </div>
+                        <p class="bf-label"><span>01</span> Photo</p>
+                      </div>
+                      <div class="bf-link"><span class="bf-packet"></span></div>
+                      <div class="bf-node bf-node--extract">
+                        <div class="bf-card">
+                          <div class="receipt receipt--scan">
+                                <span class="r-head"></span>
+                                <span class="r-line r-f r-f1"></span>
+                                <span class="r-line r-f r-f2"></span>
+                                <span class="r-line"></span>
+                                <span class="r-line r-short"></span>
+                                <span class="r-line"></span>
+                                <span class="r-total r-f r-f3"></span>
+                                <span class="bf-scan"></span>
+                              </div>
+                          <ul class="bf-fields">
+                            <li><span>Date</span><i></i></li>
+                            <li><span>Supplier</span><i></i></li>
+                            <li><span>Amount</span><i></i></li>
+                          </ul>
+                        </div>
+                        <p class="bf-label"><span>02</span> Extract</p>
+                      </div>
+                      <div class="bf-link bf-link--2"><span class="bf-packet"></span></div>
+                      <div class="bf-node bf-node--excel">
+                        <div class="bf-sheet">
+                          <div class="sh-row sh-head"><span>Date</span><span>Supplier</span><span>Amount</span></div>
+                          <div class="sh-row"><i></i><i></i><i></i></div>
+                          <div class="sh-row"><i></i><i></i><i></i></div>
+                          <div class="sh-row sh-new"><i></i><i></i><i></i></div>
+                          <div class="sh-row sh-total"><span>Σ Total</span><span></span><i></i></div>
+                        </div>
+                        <p class="bf-label"><span>03</span> Excel</p>
+                      </div>
+                    </div>
+                    <span class="walk-caption" aria-hidden="true">01 · Snap the bill</span>
+                  </div>
+                  <div class="walk-progress" aria-hidden="true"><span></span></div>
+                </div>
+                <p class="bf-note">Illustration of the workflow, not the actual app.</p>
+              </div>
+              <div class="walk-info">
                 <p class="project-meta">Automation <span aria-hidden="true">·</span> Accounting</p>
-                <h4>Bill-to-Excel accounting tool</h4>
-                <p>Staff upload photos of bills, the data is extracted and saved into Excel for account calculations.</p>
-                <ol class="mini-flow">
-                  <li>Photo</li>
-                  <li>Extract</li>
-                  <li>Excel</li>
+                <h4 id="p-bill">Bill-to-Excel accounting tool</h4>
+                <p class="walk-desc">Staff upload photos of bills, the data is extracted and saved into Excel for account calculations.</p>
+                <p class="walk-label">Walkthrough</p>
+                <ol class="walk-steps">
+                  <li><button type="button" aria-current="step"><span class="step-n" aria-hidden="true">01</span>Snap the bill</button></li>
+                  <li><button type="button"><span class="step-n" aria-hidden="true">02</span>Data extracted</button></li>
+                  <li><button type="button"><span class="step-n" aria-hidden="true">03</span>Saved to Excel</button></li>
+                  <li><button type="button"><span class="step-n" aria-hidden="true">04</span>Ready for calculations</button></li>
                 </ol>
-              </article>
-            </div>
+                <div class="walk-actions">
+                  <button type="button" class="btn btn-ghost btn-sm walk-toggle" aria-pressed="false" hidden>
+                    <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg>
+                    <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z"/></svg>
+                    <span class="walk-toggle-label">Pause walkthrough</span>
+                  </button>
+                </div>
+              </div>
+            </article>
           </div>
 
         </div>

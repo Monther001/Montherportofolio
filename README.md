@@ -41,6 +41,10 @@ The previews of hakeemglass.com, hakeemdecor.com and pullnpushwll.com are full-p
 live sites. They stop before each site's contact section and one personal name is blurred, so no
 personal names or phone numbers appear. If a site changes, ask for the captures to be retaken.
 
+The Bill-to-Excel walkthrough is an animated diagram of the workflow (photo, extract, Excel,
+calculations), labelled on the page as an illustration rather than the real app. Swap it for real
+screenshots once they are available.
+
 ## Security notes
 
 - Strict Content-Security-Policy: only files from this site can load. The one inline script is allowed by its SHA-256 hash.
