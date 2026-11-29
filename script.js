@@ -266,7 +266,8 @@
     var content = con.querySelector('.insp-content');
     if (!svg || !content) return;
 
-    var levels = [1, 1.5, 2, 3];
+    var phoneMQ = window.matchMedia('(max-width: 640px)');
+    var levels = phoneMQ.matches ? [1, 2, 3, 4] : [1, 1.5, 2, 3];
     var level = 0;
     var btnIn = con.querySelector('[data-zoom="in"]');
     var btnOut = con.querySelector('[data-zoom="out"]');
@@ -296,6 +297,10 @@
       centerOn(svg.querySelector('.pt-dev.is-selected'));
     });
     btnOut.disabled = true;
+    phoneMQ.addEventListener('change', function (e) {
+      levels = e.matches ? [1, 2, 3, 4] : [1, 1.5, 2, 3];
+      applyZoom(0);
+    });
 
     // Drag to pan with a mouse (touch already scrolls natively)
     var drag = null;
@@ -347,8 +352,43 @@
       if (info.length) content.appendChild(list);
     };
 
+    // Device picker: an easier way in on touch screens and for keyboard users
+    var order = ['Cloud', 'Router', 'Firewall', 'Multilayer switch', 'Switch', 'Wireless LAN controller', 'Access point', 'Server'];
+    var infra = Array.prototype.slice.call(svg.querySelectorAll('.pt-dev.is-infra')).sort(function (a, b) {
+      var ka = order.indexOf(a.getAttribute('data-kind')), kb = order.indexOf(b.getAttribute('data-kind'));
+      return ka - kb || a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'), 'en', { numeric: true });
+    });
+    var picker = document.createElement('select');
+    var pickId = 'pick-' + (con.closest('.case') ? con.closest('.case').id : Math.random().toString(36).slice(2));
+    picker.id = pickId;
+    infra.forEach(function (g) {
+      var opt = document.createElement('option');
+      opt.value = g.getAttribute('data-name');
+      opt.textContent = g.getAttribute('data-name') + '  (' + g.getAttribute('data-kind').toLowerCase() + ')';
+      picker.appendChild(opt);
+    });
+    var pickWrap = document.createElement('div');
+    pickWrap.className = 'insp-pick';
+    var pickLabel = document.createElement('label');
+    pickLabel.htmlFor = pickId;
+    pickLabel.textContent = 'Inspect';
+    pickWrap.appendChild(pickLabel);
+    pickWrap.appendChild(picker);
+    content.parentNode.insertBefore(pickWrap, content);
+    var hint = con.querySelector('.insp-hint');
+    if (hint) hint.textContent = phoneMQ.matches ? 'Tap a device or use the list' : 'Click a device or use the list';
+    picker.addEventListener('change', function () {
+      infra.forEach(function (g) {
+        if (g.getAttribute('data-name') === picker.value) {
+          select(g);
+          if (level > 0) centerOn(g);
+        }
+      });
+    });
+
     var select = function (g, announce) {
       var nameOf = g.getAttribute('data-name');
+      if (picker.value !== nameOf && g.classList.contains('is-infra')) picker.value = nameOf;
       svg.querySelectorAll('.pt-dev.is-selected').forEach(function (el) { el.classList.remove('is-selected'); });
       g.classList.add('is-selected');
       svg.classList.add('has-selection');

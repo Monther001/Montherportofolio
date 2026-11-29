@@ -930,6 +930,33 @@ button { font: inherit; color: inherit; }
   color: var(--dim);
 }
 .insp-hint { letter-spacing: 0.04em; text-transform: none; }
+.insp-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+.insp-pick select {
+  min-width: 0;
+  max-width: 100%;
+  height: 2.25rem;
+  padding: 0 2rem 0 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background-color: var(--surface);
+  background-image: linear-gradient(45deg, transparent 50%, var(--teal-hi) 50%), linear-gradient(135deg, var(--teal-hi) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  appearance: none;
+  cursor: pointer;
+}
+.insp-pick select:hover { border-color: var(--teal-hi); }
 .insp-kind { color: var(--teal-hi); font-size: 0.75rem; }
 .insp-name {
   margin: 0.15rem 0 0.6rem;
@@ -1303,7 +1330,7 @@ button { font: inherit; color: inherit; }
   letter-spacing: -0.015em;
   line-height: 1.25;
 }
-.job-type { font-weight: 450; color: var(--muted); font-stretch: 100%; }
+.job-type { font-weight: 450; color: var(--muted); font-stretch: 100%; white-space: nowrap; }
 .job-org { margin-top: 0.2rem; color: var(--muted); }
 
 .job ul {
@@ -1544,6 +1571,37 @@ button { font: inherit; color: inherit; }
   .hero-headline .pipe { display: none; }
   .hero-headline .hl-b { display: block; color: var(--muted); }
   .hero-headline .hl { white-space: normal; }
+
+  /* Diagrams: show the whole design, zoom in on demand */
+  .pt-viewport,
+  .pt-viewport--wide { --pt-min: 0px; max-height: 70vh; overscroll-behavior: auto; }
+  .console-bar { padding-block: 0.5rem; }
+  .console-zoom button { min-width: 2.75rem; height: 2.75rem; font-size: 1rem; }
+  .inspector { padding-inline: 1rem; }
+  .insp-pick { flex-wrap: wrap; }
+  .insp-pick select { flex: 1 1 12rem; height: 2.75rem; font-size: 0.875rem; }
+
+  /* Terminal: one row of equal tabs, wrapped log lines */
+  .term-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "dots replay" "tabs tabs";
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .term-bar > .console-dots { grid-area: dots; padding-left: 0.4rem; }
+  .js .term-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+  .term-tabs [role="tab"] { min-height: 2.75rem; padding-inline: 0.25rem; font-size: 0.72rem; }
+  .term-replay { grid-area: replay; width: 2.75rem; height: 2.75rem; margin-left: 0; }
+  .term-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  /* Comfortable tap targets */
+  .copy-btn { min-height: 2.75rem; }
+  .socials a { min-height: 2.75rem; }
+  .to-top { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .email { font-size: clamp(1.2rem, 6.4vw, 2rem); overflow-wrap: normal; }
+  .mini-flow { gap: 0.5rem 1.45rem; }
+  .mini-flow li:not(:last-child)::after { right: -1.15rem; }
   .hero-actions .btn,
   .contact-actions .btn { flex: 1 1 12rem; }
   .facts,
