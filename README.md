@@ -14,7 +14,7 @@ script.js       enhancements: animated hero network, diagram zoom/pan/inspector,
 .nojekyll       tells GitHub Pages to serve the files as-is
 assets/
   photo.jpg                    portrait
-  Monther_Abuhajir_CV.pdf      PLACEHOLDER, replace with the real CV (same file name)
+  Monther_Abuhajir_CV.pdf      CV served by the Download CV button
   og-image.jpg                 link preview image for LinkedIn, WhatsApp, etc.
   favicon.svg, favicon-32.png, apple-touch-icon.png
   fonts/                       Archivo + JetBrains Mono, self-hosted (SIL Open Font License)
@@ -22,7 +22,7 @@ assets/
 
 ## Updating
 
-- **CV:** replace `assets/Monther_Abuhajir_CV.pdf` with your CV, keeping the exact file name, then commit and push.
+- **CV:** to update it, replace `assets/Monther_Abuhajir_CV.pdf` keeping the exact file name, then commit and push.
 - **Photo:** replace `assets/photo.jpg` (square works best). If the file is missing, the site shows a marked placeholder.
 - **Different Pages address:** if the site ends up at a URL other than the one above, update the `canonical`, `og:url`, `og:image` and `twitter:image` URLs near the top of `index.html`.
 
