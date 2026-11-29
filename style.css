@@ -1543,6 +1543,7 @@ button { font: inherit; color: inherit; }
   .prompt { font-size: 0.8125rem; }
   .hero-headline .pipe { display: none; }
   .hero-headline .hl-b { display: block; color: var(--muted); }
+  .hero-headline .hl { white-space: normal; }
   .hero-actions .btn,
   .contact-actions .btn { flex: 1 1 12rem; }
   .facts,
