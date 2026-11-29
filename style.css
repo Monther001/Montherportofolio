@@ -1281,6 +1281,206 @@ button { font: inherit; color: inherit; }
   color: var(--teal-hi);
 }
 
+/* Live website walkthroughs */
+.subgroup-lead { max-width: 70ch; margin-top: -0.6rem; color: var(--muted); }
+.showcase { display: grid; gap: 1.25rem; }
+.showcase-tabs { display: none; flex-wrap: wrap; gap: 0.5rem; }
+.js .showcase-tabs { display: flex; }
+.showcase-tabs [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(8, 20, 32, 0.6);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.showcase-tabs [role="tab"]:hover { color: var(--text); border-color: var(--teal); }
+.showcase-tabs [role="tab"][aria-selected="true"] {
+  color: var(--navy);
+  background: var(--teal-btn);
+  border-color: var(--teal-btn);
+  box-shadow: 0 0 20px rgba(79, 191, 168, 0.25);
+}
+.tab-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; opacity: 0.55; }
+.showcase-tabs [aria-selected="true"] .tab-dot { opacity: 1; }
+
+.showcase-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(40rem 24rem at 15% 0%, rgba(46, 139, 122, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--surface), rgba(16, 35, 53, 0.35));
+}
+.showcase-panel[hidden] { display: none; }
+
+.walk-stage { position: relative; min-width: 0; padding: 0 2.25rem 1.75rem 0; }
+.browser {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg-deep);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  background: #0B1826;
+}
+.browser-window {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #fff;
+}
+.browser-window picture { display: block; }
+.walk-img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  transform: translateY(0);
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+.walk-caption {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(79, 191, 168, 0.45);
+  border-radius: 6px;
+  background: rgba(8, 20, 32, 0.88);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.walk-progress { height: 3px; background: var(--line); }
+.walk-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--teal-hi);
+  box-shadow: 0 0 10px rgba(79, 191, 168, 0.6);
+  transition: width 0.6s var(--ease);
+}
+.phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 23%;
+  min-width: 104px;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: #0A1520;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 11px;
+  left: 50%;
+  width: 26%;
+  height: 5px;
+  border-radius: 3px;
+  background: #1D3347;
+  transform: translateX(-50%);
+}
+.phone-window {
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.walk-info { min-width: 0; }
+.walk-info h4 {
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+  font-weight: 750;
+  font-stretch: 108%;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.walk-desc { margin-top: 0.65rem; color: var(--muted); font-size: 0.98rem; }
+.walk-label {
+  margin-top: 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.walk-steps { display: grid; gap: 0.15rem; margin-top: 0.5rem; }
+.walk-steps button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-left: 2px solid var(--line);
+  border-radius: 0 6px 6px 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.walk-steps button:hover { color: var(--text); background: rgba(46, 139, 122, 0.08); }
+.walk-steps button[aria-current="step"] {
+  color: var(--text);
+  border-left-color: var(--teal-hi);
+  background: rgba(46, 139, 122, 0.15);
+}
+.step-n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim); }
+.walk-steps [aria-current="step"] .step-n { color: var(--teal-hi); }
+.walk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+.walk-actions .walk-link { margin-top: 0; padding-top: 0; }
+.walk-toggle .icon-play { display: none; }
+.walk-toggle[aria-pressed="true"] .icon-pause { display: none; }
+.walk-toggle[aria-pressed="true"] .icon-play { display: block; }
+.project-grid--one { grid-template-columns: minmax(0, 1fr); max-width: 38rem; }
+
+@media (max-width: 1020px) {
+  .showcase-panel { grid-template-columns: minmax(0, 1fr); }
+}
+/* On phones: show each site's mobile version in a narrow browser frame */
+@media (max-width: 640px) {
+  .showcase-tabs [role="tab"] { flex: 1 1 auto; justify-content: center; padding-inline: 0.7rem; font-size: 0.75rem; }
+  .walk-stage { padding: 0; }
+  .phone { display: none; }
+  .browser { max-width: 15.5rem; margin-inline: auto; border-radius: 14px; }
+  .browser-window { aspect-ratio: 390 / 844; }
+  .walk-caption { left: 0.5rem; bottom: 0.5rem; font-size: 0.68rem; }
+  .walk-actions .btn { min-height: 2.75rem; }
+}
+
 /* ---------- Experience ---------- */
 
 .timeline {

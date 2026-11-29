@@ -500,6 +500,108 @@
     }
   });
 
+  /* ---------- Live website walkthroughs ---------- */
+  document.querySelectorAll('[data-showcase]').forEach(function (sc) {
+    var tabs = Array.prototype.slice.call(sc.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var STEP_MS = 3400;
+    var inView = false, current = 0;
+    var narrowMQ = window.matchMedia('(max-width: 640px)'); // phones show the mobile capture
+
+    var walkers = panels.map(function (panel) {
+      var steps = Array.prototype.slice.call(panel.querySelectorAll('.walk-steps button'));
+      var imgD = panel.querySelector('.walk-img:not(.walk-img--m)');
+      var imgM = panel.querySelector('.walk-img--m');
+      var stage = panel.querySelector('.walk-stage');
+      var caption = panel.querySelector('.walk-caption');
+      var bar = panel.querySelector('.walk-progress span');
+      var toggle = panel.querySelector('.walk-toggle');
+      var toggleLabel = toggle.querySelector('.walk-toggle-label');
+      var idx = 0, timer = 0, userPaused = reduceMotion, hovering = false;
+      toggle.hidden = false;
+
+      var go = function (i) {
+        idx = (i + steps.length) % steps.length;
+        var b = steps[idx];
+        imgD.style.transform = 'translateY(-' + b.getAttribute(narrowMQ.matches ? 'data-m' : 'data-d') + '%)';
+        if (imgM) imgM.style.transform = 'translateY(-' + b.getAttribute('data-m') + '%)';
+        steps.forEach(function (s, k) {
+          if (k === idx) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+        });
+        caption.textContent = (idx < 9 ? '0' : '') + (idx + 1) + ' · ' + b.lastChild.textContent.trim();
+        bar.style.width = ((idx + 1) / steps.length * 100) + '%';
+      };
+      var active = function () {
+        return !userPaused && !hovering && inView && panels[current] === panel && !document.hidden;
+      };
+      var sync = function () {
+        clearInterval(timer);
+        timer = 0;
+        if (active()) timer = setInterval(function () { go(idx + 1); }, STEP_MS);
+      };
+      var setPaused = function (paused) {
+        userPaused = paused;
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggleLabel.textContent = paused ? 'Play walkthrough' : 'Pause walkthrough';
+        sync();
+      };
+
+      steps.forEach(function (s, k) {
+        s.addEventListener('click', function () { go(k); sync(); });
+      });
+      toggle.addEventListener('click', function () { setPaused(!userPaused); });
+      // Hold still while a mouse is over the preview so it can be looked at
+      stage.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse') { hovering = true; sync(); }
+      });
+      stage.addEventListener('pointerleave', function () { hovering = false; sync(); });
+
+      narrowMQ.addEventListener('change', function () { go(idx); });
+      setPaused(userPaused);
+      go(0);
+      return { sync: sync, reset: function () { go(0); } };
+    });
+
+    var show = function (i, focus) {
+      current = i;
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      walkers.forEach(function (w, k) {
+        if (k === i) w.reset();
+        w.sync();
+      });
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = tabs.length - 1;
+        if (next !== null) { e.preventDefault(); show(next, true); }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        walkers.forEach(function (w) { w.sync(); });
+      }, { threshold: 0.25 }).observe(sc);
+    } else {
+      inView = true;
+    }
+    document.addEventListener('visibilitychange', function () {
+      walkers.forEach(function (w) { w.sync(); });
+    });
+    show(0);
+  });
+
   /* ---------- Copy email ---------- */
   var copyBtn = document.querySelector('[data-copy]');
   var copyStatus = document.getElementById('copy-status');
