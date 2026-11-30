@@ -515,12 +515,10 @@ button { font: inherit; color: inherit; }
     linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--len);
   background-repeat: no-repeat;
 }
-.reticle picture { display: block; }
 .reticle img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   object-fit: cover;
-  object-position: 50% 20%;
   border-radius: 4px;
   background: var(--surface);
 }
@@ -2023,7 +2021,6 @@ button { font: inherit; color: inherit; }
     gap: 1rem;
   }
   .reticle { --len: 16px; padding: 9px; }
-  .reticle img { aspect-ratio: 1; object-position: 50% 50%; }
   .scan { left: 9px; right: 9px; top: 9px; }
   .photo-placeholder { inset: 9px; font-size: 0.65rem; }
   .hud { padding: 0.2rem 0.7rem; font-size: 0.7rem; }
