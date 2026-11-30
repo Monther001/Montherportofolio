@@ -45,6 +45,13 @@ The Bill-to-Excel walkthrough is an animated diagram of the workflow (photo, ext
 calculations), labelled on the page as an illustration rather than the real app. Swap it for real
 screenshots once they are available.
 
+## Interactive extras
+
+- **Terminal:** the `>_ Terminal` button (or the backtick key, or Ctrl/Cmd+K) opens an interactive résumé.
+  Commands: `help`, `whoami`, `about`, `skills`, `projects`, `experience`, `certs`, `education`, `contact`,
+  `cv`, `scan`, `ls`, `cd <section>`, `clear`, `exit`. The text lives in `script.js` (search for "Interactive terminal").
+- **Career traceroute:** the route in About lists real milestones only; update it when something new happens.
+
 ## Security notes
 
 - Strict Content-Security-Policy: only files from this site can load. The one inline script is allowed by its SHA-256 hash.

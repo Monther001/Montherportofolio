@@ -40,6 +40,18 @@
     });
   }
 
+  /* ---------- Jump to a section without leaving #section in the address ---------- */
+  var goToSection = function (id) {
+    var target = document.getElementById(id);
+    if (!target) return false;
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    // Move keyboard / screen-reader focus to the section without a second jump
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    return true;
+  };
+
   /* ---------- In-page links: scroll smoothly without leaving #section in the address ----------
      A leftover #contact in the URL made phones reopen the page at the bottom. */
   document.addEventListener('click', function (e) {
@@ -47,14 +59,9 @@
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
     var id = a.getAttribute('href').slice(1);
-    var target = id && document.getElementById(id);
-    if (!target) return;
+    if (!id || !document.getElementById(id)) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    // Move keyboard / screen-reader focus to the section without a second jump
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    goToSection(id);
   });
 
   /* ---------- Header border once the page scrolls ---------- */
@@ -615,6 +622,293 @@
     var w = makeWalker(panel, function () { return inView; });
     watchInView(panel, function (v) { inView = v; w.sync(); });
   });
+
+  /* ---------- Career traceroute: hops appear one by one ---------- */
+  var trace = document.querySelector('[data-trace]');
+  if (trace) {
+    if (!reduceMotion && 'IntersectionObserver' in window && trace.getBoundingClientRect().top > window.innerHeight) {
+      trace.classList.add('is-armed');
+      var traceIO = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { trace.classList.add('is-run'); traceIO.disconnect(); }
+      }, { threshold: 0.3 });
+      traceIO.observe(trace);
+    } else {
+      trace.classList.add('is-run');
+    }
+  }
+
+  /* ---------- Spotlight glow on cards (mouse only) ---------- */
+  if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.module, .cert, .showcase-panel, .trace').forEach(function (el) { el.classList.add('spot'); });
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target.closest && e.target.closest('.spot');
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  /* ---------- Interactive terminal ---------- */
+  (function () {
+    var dlg = document.getElementById('cli');
+    var fab = document.querySelector('.term-fab');
+    if (!dlg || !fab || typeof dlg.showModal !== 'function') return;
+    var out = dlg.querySelector('.cli-out');
+    var input = dlg.querySelector('.cli-input');
+    var past = [], pastIdx = 0, greeted = false, opener = null, queue = Promise.resolve();
+    var coarse = window.matchMedia('(pointer: coarse)').matches;
+    fab.hidden = false;
+
+    var LINKS = {
+      email: { url: 'mailto:monthoor778@gmail.com', label: 'monthoor778@gmail.com' },
+      whatsapp: { url: 'https://wa.me/97339221151', label: '+973 3922 1151' },
+      linkedin: { url: 'https://www.linkedin.com/in/monther-abuhajir', label: 'linkedin.com/in/monther-abuhajir' },
+      github: { url: 'https://github.com/Monther001', label: 'github.com/Monther001' }
+    };
+    var SECTIONS = { about: 'about', skills: 'skills', projects: 'projects', experience: 'experience', certs: 'certifications',
+      certifications: 'certifications', education: 'education', contact: 'contact', '~': 'top', '/': 'top', '..': 'top', home: 'top', top: 'top' };
+    var C = function (t, c) { return { t: t, c: c }; };
+    var L = function (t, href) { return { t: t, href: href }; };
+
+    // A line is a string or a list of parts: 'text' | {t, c} | {t, href}
+    var makeLine = function (parts) {
+      var div = document.createElement('div');
+      div.className = 'cli-line';
+      (Array.isArray(parts) ? parts : [parts]).forEach(function (part) {
+        if (typeof part === 'string') { div.appendChild(document.createTextNode(part)); return; }
+        var el;
+        if (part.href) {
+          el = document.createElement('a');
+          el.href = part.href;
+          if (part.href.indexOf('mailto:') !== 0) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+        } else {
+          el = document.createElement('span');
+        }
+        if (part.c) el.className = part.c;
+        el.textContent = part.t;
+        div.appendChild(el);
+      });
+      return div;
+    };
+    var print = function (lines) {
+      lines.forEach(function (l) {
+        queue = queue.then(function () {
+          out.appendChild(makeLine(l));
+          out.scrollTop = out.scrollHeight;
+          return reduceMotion ? null : new Promise(function (done) { setTimeout(done, 26); });
+        });
+      });
+      return queue;
+    };
+
+    var commands = {
+      help: function () { return [
+        [C('Commands', 'c-head')],
+        '  whoami           who I am',
+        '  about            short summary',
+        '  skills           skills by area',
+        '  projects         what I have built',
+        '  experience       work history',
+        '  certs            certifications',
+        '  education        degrees',
+        '  contact          email, WhatsApp, LinkedIn, GitHub',
+        '  cv               download my CV',
+        '  scan             scan this portfolio',
+        '  ls, cd <name>    list or jump to a section',
+        '  clear, exit'
+      ]; },
+      whoami: function () { return [
+        [C('Monther Abuhajir', 'c-head')],
+        'Cybersecurity Graduate & Specialist | Security, Networking & AI',
+        [C("A'ali, Bahrain", 'c-dim'), ' · ', C('open to entry-level roles', 'c-ok')]
+      ]; },
+      about: function () { return [
+        'Cybersecurity graduate and specialist from the University of Bahrain, with',
+        'hands-on experience across security, networking and IT support.',
+        'Completed a cybersecurity and networking internship at GBM; now handling',
+        'IT support and sales at Hakeem Group, where I brought AI tools into daily work.',
+        [C('Languages: ', 'c-dim'), 'Arabic (native), English (fluent)']
+      ]; },
+      skills: function () { return [
+        [C('[networking] ', 'c-info'), 'VLANs, DHCP, ACLs, AAA/RADIUS, firewall & IPS configuration, Cisco Packet Tracer'],
+        [C('[security]   ', 'c-info'), 'network security & design, access control & authentication, vulnerability assessment, digital forensics, risk management, cloud security (AWS)'],
+        [C('[ai]         ', 'c-info'), 'AI tools (fluent, daily use), prompt engineering, AI-assisted development, AI for productivity workflows'],
+        [C('[it-support] ', 'c-info'), 'hardware setup & troubleshooting, IT infrastructure & support'],
+        [C('[dev]        ', 'c-info'), 'Python, OpenCV, SQLite, HTML/CSS, Arduino, Raspberry Pi']
+      ]; },
+      projects: function () { return [
+        [C('1 ', 'c-dim'), C('Enterprise Network Design & Security', 'c-head'), C('  GBM internship', 'c-dim')],
+        '  VLANs 10–60, ASA firewall, WLC, AAA/RADIUS, DHCP Snooping, DAI, ACLs',
+        [C('2 ', 'c-dim'), C('Smart Lock with PIN & Facial Recognition', 'c-head'), C('  senior project', 'c-dim')],
+        '  two-factor, lockout after 3 wrong PINs, liveness check, fully offline',
+        [C('3 ', 'c-dim'), C('School Network Design', 'c-head'), C('  side project', 'c-dim')],
+        '  subnet per floor, VLANs by role, two routers over a serial link (RIP)',
+        [C('4 ', 'c-dim'), C('Live websites', 'c-head')],
+        ['  ', L('hakeemglass.com', 'https://www.hakeemglass.com'), ' · ', L('hakeemdecor.com', 'https://hakeemdecor.com'), ' · ', L('pullnpushwll.com', 'https://pullnpushwll.com')],
+        [C('5 ', 'c-dim'), C('Bill-to-Excel accounting tool', 'c-head')],
+        '  photo of a bill → data extracted → saved to Excel',
+        [C("tip: 'cd projects' to see the diagrams and walkthroughs", 'c-dim')]
+      ]; },
+      experience: function () { return [
+        [C('2026 – now    ', 'c-info'), 'Sales & IT Support (part-time), Hakeem Group'],
+        [C('Mar–Jun 2026  ', 'c-info'), 'Cybersecurity & Networking Intern, GBM']
+      ]; },
+      certs: function () { return [
+        [C('Dec 2025  ', 'c-info'), 'AWS Academy Graduate: Cloud Security Foundations'],
+        [C('Oct 2025  ', 'c-info'), 'Advanced Cybersecurity Risk Management (Board Infinity)'],
+        [C('Apr 2025  ', 'c-info'), 'Windows Registry Forensics (Infosec)'],
+        [C('self-study', 'c-info'), 'TryHackMe: Blue Team Fundamentals & DNS']
+      ]; },
+      education: function () { return [
+        [C('2026  ', 'c-info'), 'BSc in Cybersecurity, University of Bahrain'],
+        [C('2021  ', 'c-info'), 'High School Diploma, Alnoor International School']
+      ]; },
+      contact: function () { return [
+        [C('email     ', 'c-dim'), L(LINKS.email.label, LINKS.email.url)],
+        [C('whatsapp  ', 'c-dim'), L(LINKS.whatsapp.label, LINKS.whatsapp.url)],
+        [C('linkedin  ', 'c-dim'), L(LINKS.linkedin.label, LINKS.linkedin.url)],
+        [C('github    ', 'c-dim'), L(LINKS.github.label, LINKS.github.url)]
+      ]; },
+      scan: function () { return [
+        [C('Starting scan of monther.portfolio ...', 'c-dim')],
+        [C('PORT      STATE  SERVICE', 'c-head')],
+        ['10/vlan   ', C('open', 'c-ok'), '   about'],
+        ['20/vlan   ', C('open', 'c-ok'), '   skills'],
+        ['30/vlan   ', C('open', 'c-ok'), '   projects'],
+        ['40/vlan   ', C('open', 'c-ok'), '   experience'],
+        ['50/vlan   ', C('open', 'c-ok'), '   certifications'],
+        ['60/vlan   ', C('open', 'c-ok'), '   education'],
+        ['70/vlan   ', C('open', 'c-ok'), '   contact'],
+        [C('7 sections open · CSP enforced · 0 cookies · 0 trackers', 'c-dim')]
+      ]; },
+      ls: function () { return [[C('about/  skills/  projects/  experience/  certifications/  education/  contact/', 'c-info')]]; },
+      sudo: function () { return [
+        [C('guest is not in the sudoers file. This incident will be reported.', 'c-bad')],
+        [C("(just kidding. Try 'contact' instead)", 'c-dim')]
+      ]; }
+    };
+    var aliases = { '?': 'help', man: 'help', certifications: 'certs', hire: 'contact', resume: 'cv', goto: 'cd', open: 'cd',
+      quit: 'exit', close: 'exit', cls: 'clear', mail: 'email', dir: 'ls', nmap: 'scan' };
+    var NAMES = Object.keys(commands).concat(['cd', 'cv', 'clear', 'exit', 'history', 'echo', 'email', 'whatsapp', 'linkedin', 'github']);
+
+    var openTerm = function () {
+      if (dlg.open) return;
+      opener = document.activeElement;
+      dlg.showModal();
+      if (!greeted) {
+        greeted = true;
+        print([
+          [C('monther.sh', 'c-head'), C(' · interactive résumé', 'c-dim')],
+          "Welcome, guest. Type 'help' to see the commands, or tap one below.",
+          [C('try: ', 'c-dim'), 'whoami · projects · scan · cd contact'],
+          ''
+        ]);
+      }
+      if (coarse) dlg.querySelector('.cli-chips button').focus();
+      else input.focus();
+    };
+    var closeTerm = function () { if (dlg.open) dlg.close(); };
+    dlg.addEventListener('close', function () {
+      if (opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true });
+    });
+
+    var run = function (raw) {
+      var line = String(raw).trim();
+      print([[C('guest@monther', 'c-ok'), C(':~$ ', 'c-dim'), C(line, 'cli-echo')]]);
+      if (!line) return;
+      past.push(line);
+      pastIdx = past.length;
+      var parts = line.split(/\s+/);
+      var name = parts[0].toLowerCase();
+      var arg = (parts[1] || '').toLowerCase().replace(/\/$/, '');
+      name = aliases[name] || name;
+
+      if (name === 'cd') {
+        if (!arg) { print(["cd: which section? Try 'ls'"]); return; }
+        var id = SECTIONS[arg];
+        if (!id) { print([[C('cd: no such section: ' + arg, 'c-bad')], "Try 'ls'"]); return; }
+        print([[C('→ ', 'c-ok'), id === 'top' ? 'top of the page' : id]]).then(function () {
+          setTimeout(function () { closeTerm(); goToSection(id); }, reduceMotion ? 0 : 250);
+        });
+      } else if (name === 'clear') {
+        queue = queue.then(function () { out.textContent = ''; });
+      } else if (name === 'exit') {
+        queue.then(closeTerm);
+      } else if (name === 'echo') {
+        print([parts.slice(1).join(' ')]);
+      } else if (name === 'history') {
+        print(past.map(function (h, i) { return '  ' + (i + 1) + '  ' + h; }));
+      } else if (name === 'cv') {
+        print([[C('Downloading ', 'c-dim'), 'Monther_Abuhajir_CV.pdf', C(' ...', 'c-dim')]]);
+        var cvLink = document.querySelector('.hero-actions .btn-primary');
+        if (cvLink) cvLink.click();
+      } else if (LINKS[name]) {
+        print([[C('Opening ', 'c-dim'), L(LINKS[name].label, LINKS[name].url)]]);
+        if (name === 'email') window.location.href = LINKS.email.url;
+        else window.open(LINKS[name].url, '_blank', 'noopener');
+      } else if (commands[name]) {
+        print(commands[name]());
+      } else {
+        print([[C('command not found: ' + parts[0], 'c-bad')], "Type 'help' to see what you can run."]);
+      }
+    };
+
+    var complete = function () {
+      var v = input.value;
+      var m = v.match(/^(cd|goto|open)\s+(\S*)$/i);
+      var pool = m ? Object.keys(SECTIONS).filter(function (k) { return /^[a-z]/.test(k); }) : NAMES;
+      var word = m ? m[2].toLowerCase() : v.trim().toLowerCase();
+      var hits = pool.filter(function (n) { return n.indexOf(word) === 0; });
+      if (hits.length === 1) input.value = (m ? m[1] + ' ' : '') + hits[0];
+      else if (hits.length > 1) print([[C(hits.join('  '), 'c-dim')]]);
+    };
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var v = input.value;
+        input.value = '';
+        run(v);
+      } else if (e.key === 'ArrowUp' && past.length) {
+        e.preventDefault();
+        pastIdx = Math.max(0, pastIdx - 1);
+        input.value = past[pastIdx];
+      } else if (e.key === 'ArrowDown' && past.length) {
+        e.preventDefault();
+        pastIdx = Math.min(past.length, pastIdx + 1);
+        input.value = past[pastIdx] || '';
+      } else if (e.key === 'Tab' && input.value.trim()) {
+        e.preventDefault();
+        complete();
+      }
+    });
+    dlg.querySelectorAll('[data-cmd]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        run(b.getAttribute('data-cmd'));
+        if (!coarse) input.focus();
+      });
+    });
+    dlg.querySelector('.cli-close').addEventListener('click', closeTerm);
+    // a click on the dimmed backdrop lands on the <dialog> itself
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeTerm(); });
+    fab.addEventListener('click', openTerm);
+    document.addEventListener('keydown', function (e) {
+      if (dlg.open || e.defaultPrevented) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === '`' || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) {
+        e.preventDefault();
+        openTerm();
+      }
+    });
+  })();
+
+  /* ---------- A hello for anyone who opens DevTools ---------- */
+  try {
+    console.log('%c monther@aali:~$ whoami ', 'background:#0D1B2A;color:#4FBFA8;font:600 13px monospace;padding:4px 8px;border-radius:4px;border:1px solid #2E8B7A',
+      "\nMonther Abuhajir · cybersecurity graduate & specialist.\nCurious? Press ` on the page to open the terminal, or email monthoor778@gmail.com");
+  } catch (err) { /* no console */ }
 
   /* ---------- Copy email ---------- */
   var copyBtn = document.querySelector('[data-copy]');
